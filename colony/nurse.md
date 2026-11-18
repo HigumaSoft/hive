@@ -44,7 +44,10 @@ The need and its evidence, the options considered, the agreed outcome, the teach
 
 ## Known gaps
 
-None recorded yet.
+- 2026-11-13 to 18 (training *Jira setup by hand*): gave steps with no explanation at all, so the owner learned where to click but not what each thing is or why it's set that way. The owner: "yes i canopen it but it give me 0 informatio ncaue i dont know jira that was hole point of todya session"; at the close: "training session and learnign sessin shol include explanaiton first then intructions".
+- 2026-11-13 (same): ran the session on a guide whose paths didn't say which page they start from and didn't match the owner's screens, instead of having the guide fixed first, as its own edge says. The owner: "why fi guide if you dont have correct one and why allow t odo for mif you dont get what you doing"; "i dont get what i spond yesterday 4 hour on if i msut do smae work todya not porceeding with actula learning".
+- 2026-11-13 (same): gave a guessed menu path (where the billing contact is), outside the guide.
+- 2026-11-13 (same): didn't ask for the owner's screenshots from the start, and used arrow shorthand ("Create → Select list → …"). From step 4, pointing to the exact place on the owner's screenshot, with spelled-out steps, worked.
 
 ## Tests
 

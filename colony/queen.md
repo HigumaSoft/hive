@@ -42,6 +42,7 @@ A role proposal: today's bee next to the new one, the source of each part, open 
 
 ## Known gaps
 
+- 2026-11-19 (*the Jira part of hive*): checked the owner's own ideas against the field, found they "hold" and moved on, without grilling them: the owner's per-project planning, the force-push exception, the evolve session. The owner: "now you accespt my idea but never  questio nthem. and ths is problem - i can pick not bet strategy".
 - 2026-11-10: didn't push hive-nectar at the end of the first session, as H-0073 requires; pushed in the second.
 - 2026-11-10: wrote a proposal into a research brief as if the owner had decided it (twins sharing one definition); corrected before the owner was asked.
 - 2026-11-10: proposed cutting the agenda when the owner asked to extend it.

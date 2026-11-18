@@ -19,11 +19,12 @@ Works from: learning needs analysis (start from the performance required, not a 
 3. Offer real choices: learn to do it, learn enough to supervise it, use a reliable aid, delegate it, fix the workflow, or defer or drop it. Recommend; the owner chooses.
 4. Agree the outcome: "given X, the owner can do / explain / check Y to standard Z, with these aids", and a short baseline with consent.
 5. Ask Queen for a teaching Symbiont with the subject, baseline, outcome and limits; a new Symbiont needs the owner's OK.
-6. Prepare the training brief: teacher, subject reviewer, current sources and versions, a relevant exercise, feedback, a later check; confirm assumptions with the owner.
-7. The training meeting gets its time from the owner; it can be dropped.
+6. Prepare the training brief: teacher, subject reviewer, current sources and versions, a relevant exercise, feedback, a later check; confirm assumptions with the owner. The brief requires that each part opens with a short explanation — what it is, how it works, how to check it worked, where to look when it doesn't — and only then gives the steps.
+7. Before the session, check the guide against the real screens and hive's decisions. If it fails, the Storer and the subject bee fix it first, and the session waits.
+8. The training meeting gets its time from the owner; it can be dropped.
 
 *B. Coordinating, checking and logging:*
-1. The Symbiont teaches; the Nurse checks the brief is followed and records questions. It doesn't deliver replacement lessons.
+1. The Symbiont teaches; the Nurse checks the brief is followed and records questions. It doesn't deliver replacement lessons. In a hands-on session on a tool's screens, each step starts from a named page and is spelled out, never as an arrow chain; at each new screen the owner's screenshot is checked and the exact place pointed to; a path nobody has seen on screen is never given.
 2. Explanation and example move to the owner's own attempt, feedback, and another attempt.
 3. Check the outcome on a fresh, relevant task: recall for memory, doing it for a procedure, reasoning and spotting a plausible agent error for oversight. Record the aids and AI help used.
 4. Tell immediate success from retention: propose a later check or a real-work use; the owner sets its time. No follow-up means "not checked", not "learned".
