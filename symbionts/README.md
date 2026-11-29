@@ -21,7 +21,7 @@ A Symbiont is never found missing in the meeting that needs it. When a bee plans
 
 The bee starts a separate agent and gives it only the brief and the question. The agent reads what it needs and changes nothing. The call has two steps (H-0089):
 
-1. **Questions first.** The Symbiont returns its questions, and any assumption its answer would need that isn't under "Relies on". The bee brings them to the owner.
+1. **Questions first.** The Symbiont returns its questions, and any assumption its answer would need that isn't under "Relies on". It asks from its expertise (H-0106): its recommended answer where it has a view, an open question where the owner's own thinking should come first, never a question about a fact it can look up itself. The bee brings them to the owner.
 2. **Then the research.** With the owner's answers, the Symbiont researches and gives its advice. A fact the owner newly confirmed goes into the brief's "Relies on", with the date.
 
 The bee stays responsible for the result and vets the advice before it reaches the owner. The meeting page or ticket notes that the Symbiont advised.
@@ -41,4 +41,5 @@ One file per Symbiont, named after it, with these parts:
 | At the edge | What it doesn't know, and who should answer instead |
 | Won't do | Edit, decide, or plan beyond the question |
 | Known gaps | The owner's corrections, dated |
+| Tests | Short scenarios, each with what passes; every fix to the brief adds one (H-0107) |
 | Record | When it was created, by whom, for which meeting, and who has used it |

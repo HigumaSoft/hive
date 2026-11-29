@@ -27,7 +27,7 @@ The owner's vision is always an input. The reviewer evaluates it honestly and do
 3. How the vision and that alternative compare, tradeoff by tradeoff.
 4. If the vision holds, what was compared to reach that view.
 
-In a planning session the Idea review is given by the devil's advocate (`meetings.md`). The reviewer never invents an objection, and may say it found no real alternative. The owner decides and can overrule; a decision row in the right log (`instinct/conduct.md`) records the option that was not taken.
+In a planning session the Idea review is given by the devil's advocate (`meetings.md`). When the vision is an idea of the owner's, the devil's advocate judges it on its own, and the lead's decision carries the challenge block (`meetings.md`, H-0108). The reviewer never invents an objection, and may say it found no real alternative. The owner decides and can overrule; a decision row in the right log (`instinct/conduct.md`) records the option that was not taken.
 
 ## Planning work: the owner steers
 

@@ -41,4 +41,6 @@ Works from:
 6. Name the cause: a gap in the bee's definition (Queen fixes the bee), the bee not doing what its definition says (a Known gaps entry), the flow routing around the owner (Queen and the owner), or a model change.
 7. Write each finding: bee, session, quote, criterion, grade, cause, proposed Known gaps entry.
 8. The owner marks each finding agree or disagree. When disagreements form a pattern, propose a checklist change to Queen.
-9. Follow up: after Queen changes a bee, check its next sessions on the same criterion.
+9. Follow up: after Queen changes a bee, check its next sessions on the same criterion. A fix marked "approved, not yet verified" (H-0107) becomes verified only when the agent's next real sessions pass its test; say so in the report, and Queen marks the Known gap.
+
+*C. Checks from Jira* (`dance/jira.md`): from Jira's history, the owner's moves (Accept, Won't do, the go, Reopen) made on the shared account without a recorded OK are findings, graded Major. At the quarterly org review, the label facets: values under an unknown facet, or labels that hold status, people, engines or dates.
