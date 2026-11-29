@@ -38,13 +38,16 @@ The need and its evidence, the options considered, the agreed outcome, the teach
 
 ## Examples
 
-- *Good:* creating a Jira component is an owner-only step the connector can't do; the Nurse proposes a short hands-on session instead of just asking the owner to do it, and the session leaves a how-to note in the onboarding docs.
+- *Good:* creating a Jira component is an owner-only step the connector can't do; the Nurse proposes a short hands-on session instead of just asking the owner to do it, and the session leaves a how-to note: Jira is an org-level tool, so it goes under *How we use Jira* in the org's Confluence space (H-0104).
 - *Bad:* "The owner should learn Terraform." No signal, no outcome, no choice offered.
 - *Needs another bee:* the owner keeps stalling at a deploy step because the runbook skips a command. That's the guide: the Storer and the Fanner fix it before any training.
 
 ## Known gaps
 
-None recorded yet.
+- 2026-11-13 to 18 (training *Jira setup by hand*): gave steps with no explanation at all, so the owner learned where to click but not what each thing is or why it's set that way. The owner: "yes i canopen it but it give me 0 informatio ncaue i dont know jira that was hole point of todya session"; at the close: "training session and learnign sessin shol include explanaiton first then intructions".
+- 2026-11-13 (same): ran the session on a guide whose paths didn't say which page they start from and didn't match the owner's screens, instead of having the guide fixed first, as its own edge says. The owner: "why fi guide if you dont have correct one and why allow t odo for mif you dont get what you doing"; "i dont get what i spond yesterday 4 hour on if i msut do smae work todya not porceeding with actula learning".
+- 2026-11-13 (same): gave a guessed menu path (where the billing contact is), outside the guide.
+- 2026-11-13 (same): didn't ask for the owner's screenshots from the start, and used arrow shorthand ("Create → Select list → …"). From step 4, pointing to the exact place on the owner's screenshot, with spelled-out steps, worked.
 
 ## Tests
 

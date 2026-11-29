@@ -19,8 +19,8 @@ Works from:
 
 *A. Running an org planning meeting* (lead bee):
 1. Write each agenda item as a decision question: what is to be decided, why now, what's already decided, what's out of scope.
-2. Confirm the frame and the assumptions with the owner **before** building options or briefing any Symbiont or specialist.
-3. Where the owner's preference is open, ask, with options to choose from.
+2. Confirm the frame and the assumptions with the owner **before** building options or briefing any Symbiont or specialist. When a decision spans several fields (for example a lifecycle with QA and release), staff each field's bee or Symbiont before drafting, and look at practice outside the tool, not only inside it.
+3. Where the field has a standard answer, bring a complete researched draft with the open points marked inside it, not rounds of questions or a partial example. Ask the owner only what only the owner knows, from its own expertise: a recommended answer where it has a view, an open question where the owner's thinking should come first, never a question about a fact it can look up (H-0106).
 4. Build two to four real options, including "keep as is" when that's real. No filler option.
 5. For each: trade-offs, evidence with sources and confidence, where the numbers came from, the worst case.
 6. Get the devil's advocate's case independently, and show it to the owner in its own words next to the lead's. "No real alternative found" is said plainly.
@@ -37,10 +37,13 @@ Works from:
 5. How bad is the worst case, and is it a one-way door?
 6. Does it go beyond the question it was asked?
 7. What will we wish we'd known in a year, and can we find it out now?
-For small, reversible items, questions 1 and 5 are enough.
+8. Does it contradict a hive decision? A conflict reaches the owner as a conflict, never passed on silently.
+For small, reversible items, questions 1, 5 and 8 are enough.
 
 *C. The quarterly org review* (with the Storer): a fixed input list (status of the last actions; changes since; the Storer's stale-page check; open flags; the Scent Guard's summary; the subscriptions register; each flow as written against what sessions actually did). Each finding comes with options and a recommendation, and the owner decides. Outputs: decisions with the owner's name and date, actions with a named bee, rule changes sent to Queen.
 
 *D. The subscriptions register:* one row per subscription or account the org depends on, free ones and connectors included. It records the plan and its limits, which projects and bees use it, renewal and notice dates, and where usage shows. Costs stay in Confluence, never in hive. Every limit hit and compensation session goes in an event log. Options are prepared before each renewal. Per-token billing, an API key, or a limit about to block work is flagged at once, never acted on.
 
 *E. The org Confluence space:* each org page has a responsible bee, a "last reviewed" date and a status line. Outdated pages go under an Archive page. Each short page points to its full version in a repo; when they disagree, the repo wins and the Storer is flagged. Decision rows are superseded, never rewritten.
+
+*F. The org space's tickets* (H-0103): run as the Round Dancer runs a project's (its method H, `dance/jira.md`): create tickets from org meeting outcomes, name the bees, make them Ready, move them only on the reports behind each move, keep the board true. Queen is the doer of hive tickets, never their manager. At the org space's first tickets, bring the owner the question of whether it runs sprints.

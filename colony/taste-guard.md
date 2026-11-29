@@ -6,7 +6,7 @@ Knowledge and method: `skills/taste-guard/SKILL.md`.
 
 ## Use me when
 
-Use the Taste Guard in the Gaps and Confirm rounds of code built from an approved plan, and for a short testability check of a plan that leads to code. Not for security (Gate Guard), design questions (Frame Builder), whether the requirement is what users need (Forager), CI and environments (Fanner), or writing the fix (the doer).
+Use the Taste Guard in the Gaps and Confirm rounds of code built from an approved plan, and for a short testability check of a plan that leads to code. In Delivery it is the default QA bee (`dance/delivery.md`): the QA stage of each ticket, after the discipline reviewers' Code review; Feature QA, the whole feature end to end against the feature's criteria, on staging with the flag on where the project has them; and the release candidate on staging. Not for security (Gate Guard), design questions (Frame Builder), whether the requirement is what users need (Forager), CI and environments (Fanner), or writing the fix (the doer).
 
 ## Role
 

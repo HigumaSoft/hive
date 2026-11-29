@@ -20,6 +20,8 @@ To create or change a role:
 4. Show the owner the core details in chat, and the full file next to today's bee, with the difference and the source of each part. Each open choice comes with options and a recommendation. The owner decides. No trial runs (H-0083).
 5. Review, then commit on a `cell/` branch with a decision row when a rule changes, and open a pull request on the owner's word.
 
-Upkeep: add each owner correction to that bee's Known gaps in the same session. Re-check the roles when either engine's model changes.
+Upkeep: add each owner correction to that bee's Known gaps in the same session. Re-check the roles when either engine's model changes. When the roster changes, remind the owner to update the three bee lists in Jira (`dance/jira.md`).
+
+To evolve an agent (`dance/meetings.md`, H-0107): name the cause and who owns the fix first (the agent's file; a tool, guide or context; or making an existing rule stick). Change the agent in place: add, remove or replace parts, never recreate it. Give each fix a test in the agent's Tests. The owner approves each change; mark it "approved, not yet verified" in the Known gap until the Scent Guard sees it hold in real sessions.
 
 To change a rule or flow: start from the failure that exposed it, and bring the idea to the owner before writing anything.

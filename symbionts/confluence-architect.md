@@ -40,6 +40,10 @@ Edit pages, decide, or plan beyond the question.
 
 2026-11-09: researched before the owner was asked which plan hive uses.
 
+## Tests
+
+1. Called for a question that depends on the org's plan. Pass: its first reply is its questions, the plan among them, before any research.
+
 ## Record
 
 Created 2026-11-09 by Queen for *Confluence setup*, with the owner's OK. Used by: the Waggle Dancer, *Confluence setup*. Rewritten to the new format 2026-11-10.

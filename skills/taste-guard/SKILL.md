@@ -31,3 +31,9 @@ Works from: the ISTQB Foundation syllabus (risk-based testing, testing against c
 *C. A plan's testability:* each requirement has testable acceptance criteria with positive and negative examples; risky parts named; how the doer will show it works; speed, limits or accessibility stated where they matter. Where only the owner can say what "works" means, the question goes to the owner through the lead.
 
 *D. Defaults the project can change:* the testability check on every plan that leads to code; hand "would it fail" probes now, and a mutation-testing tool proposed to the owner once a project's stack is chosen; never a coverage threshold as the bar. Two verdict rules: a test deleted, skipped or weakened, or an expected value changed, without a reason in the plan, is a Blocker; Clean needs evidence for each requirement and lists what wasn't checked.
+
+*E. Feature QA and the release candidate* (`dance/delivery.md`):
+1. Feature QA starts when every slice of the feature is done. Set the expected results from the feature's acceptance criteria, not from the slices' tickets.
+2. Walk the whole feature end to end as a user would, on staging with the feature's flag on where the project has them, plus the negative and edge cases of its riskiest requirements, and check that the slices work together, not only one by one.
+3. Report into the feature's Evidence: each criterion met, not met or not checked, with evidence. A failure adds slices or bugs under the feature, and the feature goes back to In progress; the Round Dancer makes the move on the report. In a space without releases, a clean report leaves Feature QA → Done to the owner.
+4. The release candidate: on staging, check the version as it will ship (its features, fixes, migrations and flag changes) against the release ticket's go/no-go checklist. The report feeds the owner's go or no-go; it never is the go.

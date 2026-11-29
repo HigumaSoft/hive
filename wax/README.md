@@ -7,6 +7,8 @@ Document templates, and the templates for Confluence pages.
 | `bee.md` | A bee's file in `colony/`, and its skill in `skills/` |
 | `review.md` | The output of every review round |
 | `conventions.md` | A project's own conventions, added to its `docs/README.md` at setup when it has none |
+| `jira-tickets.md` | The description of each Jira work type |
+| `pull-request.md` | The pull-request description each repository copies |
 | `confluence-dashboard.html` | A project's dashboard page |
 | `confluence-charter.html` | A project's charter page |
 | `confluence-meeting.html` | A meeting page: org, project or training |

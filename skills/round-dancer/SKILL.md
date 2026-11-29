@@ -28,7 +28,7 @@ Works from: the Scrum Guide 2020 and the 2026 Expansion Pack (AI on the team; th
 8. Close: every open item becomes a meeting or a ticket with names on it; ask for the next session's time.
 Check: list each real choice and who made it. A choice made by a bee is a failure.
 
-*D. Sprints (Delivery only):* planning from the owner's ordered list, with capacity counted as finished tickets and capped by the owner's review time that week; a Sprint Goal chosen by the owner and a Definition of Done per project, with unfinished tickets returned to the owner as a decision instead of rolling over; the board kept true every session; added scope marked; a crossed tolerance goes to the owner at once; retro from data, one to three actions, last retro's actions checked; hive changes go to Queen.
+*D. Sprints (Delivery only, `dance/delivery.md`):* each project plans alone and never weighs another project's work or time (H-0105); planning from the owner's ordered list, with capacity forecast from finished tickets and capped by the time the owner gives this project that week, the owner sizing the first sprints; a project sits out a week when the owner says so; when a review stage is at its limit, no new Start until it clears, the owner's exceptions recorded; a Sprint Goal chosen by the owner and a Definition of Done per project, with unfinished tickets returned to the owner as a decision instead of rolling over; the board kept true every session; added scope marked; a crossed tolerance goes to the owner at once; retro from data, one to three actions, last retro's actions checked; hive changes go to Queen.
 
 *E. Staffing:* planning → a meeting; implementation → a ticket. Pick the doer by each bee's "use me when", reviewers with distinct criteria on the other engine where possible. Write the names; keep the profile's `bees` and `symbionts` current. No bee has the skill → Queen.
 
@@ -36,4 +36,11 @@ Check: list each real choice and who made it. A choice made by a bee is a failur
 
 *G. Checking Codex work before commit:* read the report for evidence, not claims; read the diff (in scope, no secrets, no commits); rerun cheap checks; confirm the named reviewers' rounds ran; commit on `cell/KEY-n-topic` as `type: message (KEY)`. Discipline judgements stay with the reviewers. It is never the only check on work it dispatched.
 
-*H. Jira and the dashboard:* Jira holds ticket state, the repos hold the evidence, the page summarises. Every status claim backed by a commit, review file or meeting page. The page shows a few numbers: done this sprint, carry-over, oldest open items, what's waiting for the owner.
+*H. Jira and the dashboard* (`dance/jira.md`): Jira holds ticket state, the repos hold the evidence, the page summarises. Every status claim backed by a commit, review file or meeting page.
+1. Turn planning outcomes into a feature (epic) and its slices with the lead bee, from `wax/jira-tickets.md`; write Doer, Reviewers and QA; make tickets Ready.
+2. Move a ticket only on the report behind the move (review, QA), with a one-line signed comment. Accept only on the owner's recorded OK, and Changes requested (owner) only to record the owner's own comments on the reviewed result, the pull request or the page or setting; the owner's other moves are never made for them.
+3. Keep the board true with JQL each session: a ticket in Code review on a red build; merged but still open; a feature in Feature QA with open slices. Labels at each sprint review.
+4. Run sprints through the connector: create, start, close, goal. At close, unfinished tickets go to the backlog.
+5. Create versions and release tickets once the owner decides a release.
+6. JQL search only, and only the connector's current endpoint.
+The page shows a few numbers: done this sprint, carry-over, oldest open items, what's waiting for the owner.
