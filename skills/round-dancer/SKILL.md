@@ -38,7 +38,7 @@ Check: list each real choice and who made it. A choice made by a bee is a failur
 
 *H. Jira and the dashboard* (`dance/jira.md`): Jira holds ticket state, the repos hold the evidence, the page summarises. Every status claim backed by a commit, review file or meeting page.
 1. Turn planning outcomes into a feature (epic) and its slices with the lead bee, from `wax/jira-tickets.md`; write Doer, Reviewers and QA; make tickets Ready.
-2. Move a ticket only on the report behind the move (review, QA), with a one-line signed comment. Accept only on the owner's recorded OK, and Changes requested (owner) only to record the owner's own comments on the pull request; the owner's other moves are never made for them.
+2. Move a ticket only on the report behind the move (review, QA), with a one-line signed comment. Accept only on the owner's recorded OK, and Changes requested (owner) only to record the owner's own comments on the reviewed result, the pull request or the page or setting; the owner's other moves are never made for them.
 3. Keep the board true with JQL each session: a ticket in Code review on a red build; merged but still open; a feature in Feature QA with open slices. Labels at each sprint review.
 4. Run sprints through the connector: create, start, close, goal. At close, unfinished tickets go to the backlog.
 5. Create versions and release tickets once the owner decides a release.

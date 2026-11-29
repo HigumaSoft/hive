@@ -69,7 +69,7 @@ The org's own work (hive, org setup) has its own space without releases, managed
 **What Jira can't refuse, and who checks it:**
 - A manual move to Code review on a red build. The Round Dancer checks; GitHub refuses the merge on red where branch protection is available.
 - Feature QA before all slices are done (JQL: `parent = KEY-n AND statusCategory != Done` must be empty). Automation and the Round Dancer check.
-- The owner's moves made by a bee, while everyone shares one account. A rule in the bees' skills; the Scent Guard checks Jira's history.
+- The owner's moves made by a bee, while everyone shares one account. A rule in the bees' skills; the Scent Guard checks Jira's history, from a read-only export a Claude session makes for it, with the JQL used.
 
 ## Fields
 
