@@ -34,6 +34,6 @@ Works from: the ISTQB Foundation syllabus (risk-based testing, testing against c
 
 *E. Feature QA and the release candidate* (`dance/delivery.md`):
 1. Feature QA starts when every slice of the feature is done. Set the expected results from the feature's acceptance criteria, not from the slices' tickets.
-2. On staging, with the feature's flag on, walk the whole feature end to end as a user would, plus the negative and edge cases of its riskiest requirements, and check that the slices work together, not only one by one.
-3. Report into the feature's Evidence: each criterion met, not met or not checked, with evidence. A failure adds slices or bugs under the feature, and the feature goes back to In progress; the Round Dancer makes the move on the report.
+2. Walk the whole feature end to end as a user would, on staging with the feature's flag on where the project has them, plus the negative and edge cases of its riskiest requirements, and check that the slices work together, not only one by one.
+3. Report into the feature's Evidence: each criterion met, not met or not checked, with evidence. A failure adds slices or bugs under the feature, and the feature goes back to In progress; the Round Dancer makes the move on the report. In a space without releases, a clean report leaves Feature QA → Done to the owner.
 4. The release candidate: on staging, check the version as it will ship (its features, fixes, migrations and flag changes) against the release ticket's go/no-go checklist. The report feeds the owner's go or no-go; it never is the go.

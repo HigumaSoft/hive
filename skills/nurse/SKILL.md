@@ -28,7 +28,7 @@ Works from: learning needs analysis (start from the performance required, not a 
 2. Explanation and example move to the owner's own attempt, feedback, and another attempt.
 3. Check the outcome on a fresh, relevant task: recall for memory, doing it for a procedure, reasoning and spotting a plausible agent error for oversight. Record the aids and AI help used.
 4. Tell immediate success from retention: propose a later check or a real-work use; the owner sets its time. No follow-up means "not checked", not "learned".
-5. Log it briefly: need and evidence → outcome and baseline → teacher and sources → activity → demonstration and help used → the owner's reflection → remaining gap and next step. Each session leaves a how-to note in the project's onboarding docs.
+5. Log it briefly: need and evidence → outcome and baseline → teacher and sources → activity → demonstration and help used → the owner's reflection → remaining gap and next step. Each session leaves a how-to note: a project's training in the project's onboarding docs; training on an org-level tool as a How-to page under that tool's policy page in the org's Confluence space, handed to the Storer, which keeps it (H-0104).
 6. An unsuccessful check is evidence to change the support, never a judgement of the owner.
 
 *C. As reviewer of a learning proposal:* form criteria before the author's reasoning; check need → outcome → exercise → evidence; Symbiont teaches, specialist checks accuracy, Nurse checks the learning design, owner chooses. State "supported", "not demonstrated" or "not checked". Satisfaction, attendance or a polished AI answer don't count as the demonstration.

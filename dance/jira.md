@@ -51,7 +51,7 @@ The org's own work (hive, org setup) has its own space without releases, managed
 | Make ready | Backlog → Ready | Round Dancer |
 | Back to backlog | Ready → Backlog | Round Dancer |
 | Start | Ready → In Progress | Doer |
-| To code review | In Progress → Code review | Automation on a green build where the project has it (H-0101); else the doer once the checks are green, and for work outside a repository |
+| To code review | In Progress → Code review | Automation on a green build where the project has it (H-0101); else the doer once the checks are green, and for work outside a repository. If the automatic move is refused for missing Evidence, the doer adds it and makes the move by hand once CI is green |
 | Changes requested | Code review → In Progress | Round Dancer, on the reviewers' findings |
 | Code review passed | Code review → QA | Round Dancer, when the named reviewers' rounds are clean |
 | QA failed / QA passed | QA → In Progress / Owner review | Round Dancer, on the QA report |
@@ -95,7 +95,7 @@ System fields: Summary starts with a verb; Parent is the epic; Components are th
 
 - Only Claude sessions act in Jira, through Atlassian's connector on its current endpoint, never the deprecated one, on the owner's account.
 - The manager of a space makes the moves: the project's Round Dancer, or the Waggle Dancer in the org space (H-0103). A doer makes only Start and To code review.
-- A Codex bee reports the moves it needs, its evidence and its findings to the Claude session that dispatched it, which makes the moves. Reviewers and QA bees only report, whichever engine they run on.
+- A Codex bee reports the moves it needs, its evidence and its findings to the Claude session that dispatched it. That session shows the report as it came back. When it is the space's manager, it makes the moves; otherwise it leaves each requested move and its evidence as a signed comment on the ticket, and the manager makes the move. Reviewers and QA bees only report, whichever engine they run on.
 - Search with JQL only, never the connector's Rovo-backed search, which spends credits.
 - A move that matters carries a one-line signed comment: an Accept made on the owner's OK (with where the owner said it), review and QA passed, a flag.
 - What the connector can't do is the owner's: creating spaces, workflows, fields and their options, components and schemes, and bulk moves.

@@ -7,7 +7,7 @@ Delivery runs in strict one-week sprints, because this work should keep pace. Sp
 ## What the work is made of
 
 - **A feature:** one capability users notice, decided in planning.
-- **A slice:** one ticket, a vertical cut through every layer it needs, one small pull request, at most a few days of work. The thinnest end-to-end slice comes first. Unfinished features merge behind a feature flag.
+- **A slice:** one ticket, a vertical cut through every layer it needs, at most a few days of work: one small pull request, or one result outside a repository, such as a page or a setting. The thinnest end-to-end slice comes first. Unfinished features merge behind a feature flag.
 - **A release:** what ships together, decided by the owner. Only projects that release have them.
 - A defect in merged work is a new bug ticket. A finding on open work is fixed in that ticket.
 
@@ -16,8 +16,8 @@ Delivery runs in strict one-week sprints, because this work should keep pace. Sp
 1. **Intake.** Anyone raises it, a bee included (H-0102). A ticket that needs planning becomes a meeting instead.
 2. **Backlog.** The owner accepted it.
 3. **Ready.** It meets the Definition of Ready (below).
-4. **In Progress.** The doer works on `cell/KEY-n-topic` and opens the pull request.
-5. **Code review.** CI is green first, so no reviewer spends tokens on code that doesn't build. Then the named reviewers run the Gaps round and, if needed, the Confirm round (`review.md`).
+4. **In Progress.** The doer works on `cell/KEY-n-topic` and opens the pull request. Work outside a repository is made in place, and the doer records where.
+5. **Code review.** For a pull request, CI is green first, so no reviewer spends tokens on code that doesn't build. Then the named reviewers run the Gaps round and, if needed, the Confirm round (`review.md`). Work outside a repository is reviewed as the result itself.
 6. **QA.** The QA bee checks this slice: the build, the tests and the app, or, for work without a build, the result against the criteria.
 7. **Owner review.** The owner reviews and merges: Done. Work outside a repository is accepted by the owner by hand.
 
@@ -29,7 +29,7 @@ Delivery runs in strict one-week sprints, because this work should keep pace. Sp
 
 1. **To do:** decided in planning; its slices are being cut.
 2. **In progress:** its first slice has started.
-3. **Feature QA:** all its slices are done. The QA bee tests the whole feature end to end on staging, flag on, against the feature's criteria.
+3. **Feature QA:** all its slices are done. The QA bee tests the whole feature end to end against the feature's criteria, on staging with the flag on where the project has them.
 4. **Ready for release:** the owner gave the go, naming the release.
 5. **Released:** in production, flag on, verified.
 
@@ -52,7 +52,7 @@ The org sets the Definition of Ready and the floor of Done. A project adds to Do
 3. The criteria are checkable.
 4. Doer, reviewers (on the other engine where possible) and QA bee are named.
 5. Where it lands is set: a pull request, or outside a repository.
-6. It's a vertical slice of at most a few days and one small pull request.
+6. It's a vertical slice of at most a few days: one small pull request, or one result outside a repository.
 7. Its dependencies are linked.
 8. The owner's review minutes are estimated.
 

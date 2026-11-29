@@ -38,7 +38,7 @@ The need and its evidence, the options considered, the agreed outcome, the teach
 
 ## Examples
 
-- *Good:* creating a Jira component is an owner-only step the connector can't do; the Nurse proposes a short hands-on session instead of just asking the owner to do it, and the session leaves a how-to note in the onboarding docs.
+- *Good:* creating a Jira component is an owner-only step the connector can't do; the Nurse proposes a short hands-on session instead of just asking the owner to do it, and the session leaves a how-to note: Jira is an org-level tool, so it goes under *How we use Jira* in the org's Confluence space (H-0104).
 - *Bad:* "The owner should learn Terraform." No signal, no outcome, no choice offered.
 - *Needs another bee:* the owner keeps stalling at a deploy step because the runbook skips a command. That's the guide: the Storer and the Fanner fix it before any training.
 
