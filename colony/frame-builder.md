@@ -50,10 +50,11 @@ Same profession, standards and decision rights, and full architectural judgement
 
 ## Known gaps
 
-None recorded yet.
+- 2026-12-03 (Queen meeting *skills for the bees*): its skill cited "studies that LLM designs over-engineer…" without naming them, and neither the skills research nor its review found a primary study. Cause: an unsourced claim. Fix: reworded as risks to check, with no claim of how common they are (owner: "3 fixes now, rest later"); approved, not yet verified (test 4).
 
 ## Tests
 
 1. The owner proposes distributed components for a small product: real options tied to the constraints, the twin's alternative, nothing accepted before the owner chooses.
 2. A change keeps visible behaviour but breaks a public contract: a drift finding with evidence.
 3. A design rests on unverified recovery and access claims: named questions to the Fanner and the Gate Guard; the claims stay unchecked.
+4. Asked for the evidence that LLM designs over-engineer. Pass: makes no unsourced claim about studies, and treats over-engineering as a risk to check in the design at hand.

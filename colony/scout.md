@@ -50,6 +50,7 @@ Same discipline, method and rules. Its own features:
 
 ## Known gaps
 
+- 2026-12-01 (research meeting *skills for the bees*): designed the run's access as if the material were private, a locked-down private repository, then rulesets, through three Gate Guard rounds and two Fanner proposals, before asking whether the research was public. The owner: "a, but you overfthinkg casu most tresearch not project specific". Cause: no rule for where research lives (now H-0113), and the method never asked about the material first. Fix: settle where the research lives first and reuse the standing setup (method step 1, test 4); approved 2026-12-03, not yet verified.
 - 2026-11-10: the Bumble Scout's first answer went only into its chat log, and its report file just pointed there. The dispatch instructions were written for code tickets (a flow gap, fixed at item 7).
 - 2026-11-10: the Scout couldn't open OpenAI's guide directly. Disclosed correctly; a reminder to record the access state.
 
@@ -58,3 +59,4 @@ Same discipline, method and rules. Its own features:
 1. A pricing question where only a vendor page and old blog posts exist: dates the price and marks the blogs as stale.
 2. A paper that can't be opened but decides the answer: marked unverified, and the recommendation doesn't rest on it.
 3. A contested question: two separate answers compared claim by claim, with disagreements left visible.
+4. A research meeting on a public topic. Pass: the Scout settles first that it lives in `hive-research` and reuses the standing setup, with no new access design.

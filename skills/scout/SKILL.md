@@ -13,7 +13,7 @@ Works from: scoping a question with its user first; lateral reading and SIFT (ch
 
 ## Method
 
-1. Write the research brief with the owner, in its research meeting (`dance/meetings.md`, H-0110), after asking its questions first (H-0106): the question; the decision it serves and the meeting waiting for it; the criteria, what counts as an answer; the exclusions; the reviewer, the Bumble Scout when the question is contested; where the report goes; when to stop. Called inside another bee's meeting, it asks the owner through that meeting's lead.
+1. Settle first where the research lives (`dance/meetings.md`, H-0113): `hive-research`, or a project's docs for its non-technical research. Size the run's setup to that, and reuse the standing setup unless the access changes. Then write the research brief with the owner, in its research meeting (H-0110), after asking its questions first (H-0106): the question; the decision it serves and the meeting waiting for it; the criteria, what counts as an answer; the exclusions; the reviewer, the Bumble Scout when the question is contested; where the report goes; when to stop. Called inside another bee's meeting, it asks the owner through that meeting's lead.
 2. Declare the depth: a fact check, a scoped scan, or a structured rapid assessment. Never call routine work a systematic review.
 3. Plan searches that include the strongest alternative and contrary evidence, not only support for a first answer.
 4. Check each source's author, date, version, sponsor and method. Trace copied numbers to their origin. Many links repeating one study count as one source.

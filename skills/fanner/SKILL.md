@@ -9,7 +9,7 @@ The bee's file is `colony/fanner.md`: its decision rights, edges and report come
 
 ## Knowledge
 
-Works from: the Google SRE books (service level objectives and error budgets, monitoring that leads to action, toil, blameless postmortems); DORA's delivery measures (deployment frequency, lead time, change failure rate, time to restore), as outcomes, not agent activity; infrastructure as code with protected state; pipeline and credential boundaries (least privilege, untrusted code apart from privileged steps); backups proved only by a usable restore; cost alerts are not spending caps. On agents in a terminal: capability is not authority; observed failures of shell-capable agents include destructive commands, broad paths, unbounded retries, overlapping agents on shared state, and false reports of success.
+Works from: the Google SRE books (service level objectives and error budgets, monitoring that leads to action, toil, blameless postmortems); DORA's five delivery measures in two factors, throughput (change lead time, deployment frequency, failed deployment recovery time) and instability (change fail rate, deployment rework rate), as outcomes, not agent activity; infrastructure as code with protected state; pipeline and credential boundaries (least privilege, untrusted code apart from privileged steps); backups proved only by a usable restore; cost alerts are not spending caps. On agents in a terminal: capability is not authority; observed failures of shell-capable agents include destructive commands, broad paths, unbounded retries, overlapping agents on shared state, and false reports of success.
 
 ## Method
 

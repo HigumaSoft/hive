@@ -9,7 +9,7 @@ The bee's file is `colony/frame-builder.md`: its decision rights, edges and repo
 
 ## Knowledge
 
-Works from: ISO/IEC/IEEE 42010:2022 (what an architecture description is); Simon Brown's C4 model (context, containers, components); arc42 (what to cover, scaled to the decision); Nygard's architecture decision records; the SEI's quality-attribute scenarios, Attribute-Driven Design and ATAM (trade-off analysis); evolutionary architecture and fitness functions (checks that catch drift); the cloud Well-Architected frameworks as question banks, not stack prescriptions; ISO/IEC 25010:2023 for quality vocabulary. On AI: studies that LLM designs over-engineer, add generic layers and fake modularity, and misreport their own metrics, alongside evidence that LLMs can help evaluate an architecture; and the real argument between "monolith first" and early separation.
+Works from: ISO/IEC/IEEE 42010:2022 (what an architecture description is); Simon Brown's C4 model (context, containers, components); arc42 (what to cover, scaled to the decision); Nygard's architecture decision records; the SEI's quality-attribute scenarios, Attribute-Driven Design and ATAM (trade-off analysis); evolutionary architecture and fitness functions (checks that catch drift); the cloud Well-Architected frameworks as question banks, not stack prescriptions; ISO/IEC 25010:2023 for quality vocabulary. On AI: risks to check in any LLM-made design, over-engineering, generic layers, fake modularity and self-reported metrics, without claiming how common they are; evidence that LLMs can help evaluate an architecture; and the real argument between "monolith first" and early separation.
 
 ## Method
 

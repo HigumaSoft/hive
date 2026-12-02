@@ -32,9 +32,11 @@ The bee that runs a planning session is its lead, and the only bee that talks to
 
 Research has its own meeting, run by the Scout: one research meeting for each research run (H-0110). A fact check, anything found in about five minutes of searching, stays in the session.
 
+Research lives in the public repository `HigumaSoft/hive-research`: one folder for each piece of research, holding its brief, progress file, report and reviews. A project's non-technical research (its users, competitors and plans) goes in that project's docs instead; its technical research is public. A brief is written for where it lives, so a public brief holds nothing private (H-0113).
+
 1. **The need.** The lead of the meeting that needs research names it, and a research meeting gets a page; the owner gives its time, which can be the next session the same evening. Research already known when a meeting is prepared gets its research meeting before that meeting.
-2. **The research meeting.** The Scout asks the owner its questions directly (H-0106) and writes the brief with them (`skills/scout/SKILL.md`). At its end, on the owner's word, one run is scheduled for the brief.
-3. **The run.** A Claude Code cloud scheduled task, outside the owner's hours or at once (H-0109). Codex research is started by hand. Before the first scheduled run, the Gate Guard checks the task's access. The run writes only its report and its progress file, next to the brief, and uses as much as it needs to deliver (H-0111).
+2. **The research meeting.** The Scout first settles where the research lives, then asks the owner its questions directly (H-0106) and writes the brief with them (`skills/scout/SKILL.md`). At its end, on the owner's word, one run is scheduled for the brief.
+3. **The run.** A Claude Code cloud scheduled task, outside the owner's hours or at once (H-0109). Codex research is started by hand. A run reuses the standing setup: the repository, the task's settings and its set-up instructions. The Scout checks that the sources the question needs can be reached. The Gate Guard checks a new task's access before its first run, and any change in access, not every run (H-0113). The run writes only its report and its progress file, next to the brief, and uses as much as it needs to deliver (H-0111).
 4. **The findings.** "Ready" shows a finished or failed run under the meeting it serves. That meeting's next session opens with the findings, shown as they came back. If the research wasn't delivered, the owner decides there: continue it now, or schedule the continuation as another run, which reads the progress file first. One piece of research keeps one folder and one page.
 
 ## Evolving an agent
@@ -44,7 +46,8 @@ An agent is evolved, never recreated (H-0107).
 - **Triggers:** the owner's dissatisfaction with any bee, Symbiont or other agent; a Scent Guard finding; an improvement found in a session, such as a better skill. The session's bee records it at once, in the owner's words, in that agent's Known gaps.
 - **Where it's fixed:** in a meeting run by Queen, on the spot. From any other session, it goes to a session with Queen: onto the open Queen meeting's agenda, else onto an evolve page (Org, run by Queen, no time) that the next "ready" offers. One evolve session takes every open item.
 - **How:** Queen first names the cause and who owns the fix: the agent's file; a tool, guide or context; or making an existing rule stick. The fix changes the agent in place: parts are added, removed or replaced. Retiring an agent stays possible by the owner's decision. Each fix gets a test in the agent's Tests, and the owner approves each change.
-- **After:** a fix stays "approved, not yet verified" until the Scent Guard sees the behaviour in real sessions. No trial runs (H-0083).
+- **Testing a change:** a change to how an agent behaves is compared before the owner approves it: the current agent against the changed one, on the same tasks, model, tools and checks, each in a clean context. For an outside skill, the agent's own method alone is compared with it plus the pinned skill, hive's rules present in both. The checks are the task's quality, the agent keeping its role, the owner's review and rework, and usage; a small or mixed result counts as inconclusive. The agent's Tests are the starting set of tasks. A text correction, such as a stale reference, needs only its test (H-0115).
+- **After:** a fix stays "approved, not yet verified" until the Scent Guard sees the behaviour in real sessions.
 
 ## Org review
 

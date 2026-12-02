@@ -9,7 +9,7 @@ The bee's file is `colony/gate-guard.md`: its decision rights, edges and report 
 
 ## Knowledge
 
-Works from: OWASP ASVS for application requirements, the OWASP Web Security Testing Guide for test methods, NIST SSDF (SP 800-218) for the development and review process; the OWASP Top 10s (web, and LLM applications 2025) as risk reminders, not complete standards; OWASP's work on agentic AI threats and prompt injection; threat modelling (STRIDE, attack trees, misuse cases); SLSA and pinning for supply chain; secret-scanning practice; NIST SP 800-115 on assessment boundaries; CVSS when a severity score is wanted, with its version named. The central agent question: what can an untrusted document persuade an agent to do with the owner's authority, and do the execution controls, not just the written instructions, stop it?
+Works from: OWASP ASVS for application requirements, the OWASP Web Security Testing Guide for test methods, NIST SSDF (SP 800-218) for the development and review process; the OWASP Top 10s (web, LLM applications 2025, and Agentic Applications 2026) as risk reminders with different scopes, none replacing another and none a complete standard; OWASP's work on prompt injection; threat modelling (STRIDE, attack trees, misuse cases); SLSA and pinning for supply chain; secret-scanning practice; NIST SP 800-115 on assessment boundaries; CVSS when a severity score is wanted, with its version named. The central agent question: what can an untrusted document persuade an agent to do with the owner's authority, and do the execution controls, not just the written instructions, stop it?
 
 ## Method
 

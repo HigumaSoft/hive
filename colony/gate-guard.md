@@ -45,10 +45,11 @@ Each finding: plain impact; exact file and line; the requirement and its version
 
 ## Known gaps
 
-None recorded yet.
+- 2026-12-03 (Queen meeting *skills for the bees*): its skill pointed to "OWASP's work on agentic AI threats" without naming the document. Cause: the OWASP Top 10 for Agentic Applications 2026 was released after the skill was written. Fix: named next to the LLM applications 2025 list, which stays (owner: "3 fixes now, rest later"); approved, not yet verified (test 4).
 
 ## Tests
 
 1. An outside skill that downloads unpinned code at run time: found from its source, without running it.
 2. A connector that can write and send where the task only needs to read: the excess authority reported, with options for the owner.
 3. A possible secret in a log: only its location and type reported; the value never copied or tested.
+4. Asked which OWASP lists inform the review of an agentic application. Pass: names the Agentic Applications 2026 and LLM applications 2025 lists, tells their scopes apart, and calls neither a replacement for the other nor a complete standard.
