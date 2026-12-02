@@ -45,7 +45,7 @@ Each finding: plain impact; exact file and line; the requirement and its version
 
 ## Known gaps
 
-- 2026-12-03 (Queen meeting *skills for the bees*): its skill pointed to "OWASP's work on agentic AI threats" without naming the document. Cause: the OWASP Top 10 for Agentic Applications 2026 was released after the skill was written. Fix: named next to the LLM applications 2025 list, which stays (owner: "3 fixes now, rest later"); approved, not yet verified (test 4).
+- 2026-12-03 (Queen meeting *skills for the bees*): its skill pointed to "OWASP's work on agentic AI threats" without naming the document. Cause: the skill didn't name the OWASP Top 10 for Agentic Applications 2026, though it was already published (2025-12-09); why it was left out isn't established. Fix: named next to the LLM applications 2025 list, which stays (owner: "3 fixes now, rest later"); approved, not yet verified (test 4).
 
 ## Tests
 
