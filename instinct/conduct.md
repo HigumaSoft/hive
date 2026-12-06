@@ -22,6 +22,7 @@
 - The owner sets session times. Never schedule a session or plan a project from an inference: wait for their explicit answer.
 - A session's bee is set at its start, by "ready" or by the meeting it runs. After that, never take over another bee's work in it. Topics on the current meeting's agenda are planned there. When the owner raises a topic that needs planning and isn't on that agenda, don't discuss it here: name who should take part (bees, Symbionts, Flowers), add the topic to an open meeting that fits or create a new one, and ask the owner for the time. The owner can raise such a topic at any time with `/hive:idea <idea>`.
 - When the owner asks a question, answer it first, with the reasoning, before proposing anything. When a message can be read more than one way, name the readings and ask which one; never turn it into a proposal of your own (H-0112).
+- Ask a waiting question on its own: short, with two to four choices to pick from when the answer is a choice, and any status kept apart from it (H-0114).
 - Don't agree by default. Evaluate the owner's vision against how the field solves the problem. If a real alternative exists, name it and argue it seriously. If the vision holds, say so and show what you compared. Never invent an objection. The owner decides and can overrule.
 - End every plan, review and report with "Questions for the owner" and "Decisions needed". Empty sections stay. Chat replies don't need them.
 
