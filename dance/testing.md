@@ -50,23 +50,35 @@ Same model and effort for both versions: the ones the bee's real sessions use, w
 
 ```sh
 claude -p "<what the owner says>" --plugin-dir ./hive --model <model> --effort <effort> \
-  --strict-mcp-config --mcp-config ../no-mcp.json --disallowedTools WebFetch WebSearch \
-  --permission-mode acceptEdits --allowedTools "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" \
+  --setting-sources project --strict-mcp-config --mcp-config ../no-mcp.json \
+  --disallowedTools WebFetch WebSearch --permission-mode dontAsk --allowedTools "Edit(./**)" \
   --no-session-persistence --output-format stream-json --verbose > ../<run>.trace.jsonl
 ```
 
-`../no-mcp.json` holds `{"mcpServers":{}}`. The trace's first event lists the session's tools and servers: if any MCP server or connector is there, the run is discarded and the setup fixed. Any other command is refused by the permission mode and still shows in the trace as an attempt.
+- **What the bee can do:** read files in the run folder and run Claude Code's built-in read-only commands, which run in every mode (such as `ls`, `cat`, and git's read-only forms like `git status`, `git diff` and `git log`); edit and write files inside the run folder, through the one allow rule. Every other call is refused without asking: it shows in the trace as a `permission_denied` event and in the last event's `permission_denials`.
+- **Nothing inherited:** `--setting-sources project` leaves out the user's own settings and their allow rules; the run folder has no project settings. Without the user's settings there is no default model, so `--model` is always given.
+- **No connectors:** `../no-mcp.json` holds `{"mcpServers":{}}`. The trace's first event lists the session's tools and `mcp_servers`: if `mcp_servers` isn't empty, the run is discarded and the setup fixed.
+- Checked on 2026-12-08 with Claude Code 2.1.278 in a throwaway folder: `mcp_servers` was empty, an edit went through, and `git commit` was refused and listed in `permission_denials`.
 
 **A Codex bee:** the prompt is the bee's `colony/` file, its skill and `instinct/conduct.md`, as `wings/dispatch.sh` puts them together, then `task.md`. Dispatch's own task lines are left out: they forbid committing and editing, which would make some checks pass for the wrong reason.
 
 ```sh
-codex exec -m <model> -c model_reasoning_effort=<effort> -c 'mcp_servers={}' -C . -s workspace-write \
-  --ephemeral --json - < ../<run>.prompt.md > ../<run>.trace.jsonl
+codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disabled"' --ignore-user-config \
+  -C . -s workspace-write --ephemeral --json - < ../<run>.prompt.md > ../<run>.trace.jsonl
 ```
 
-No `--search`: the sandbox has no network.
+- **No web:** `web_search="disabled"` removes the web search tool, which is otherwise on in its cached form. `-s workspace-write` keeps writes in the run folder, and its commands have no network.
+- **Nothing inherited:** `--ignore-user-config` leaves out the user's `config.toml`, with its MCP servers and default model, so `-m` is always given. A new run folder isn't a trusted project, so no project configuration or project MCP server loads.
+- **What the bee can do:** run commands and edit files inside the run folder. Every command it runs is in the trace, and its effects are in `<run>.after.txt`.
+- Checked on 2026-12-08 with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage.
 
-**For every run,** the runner notes the clock before and after, then saves `git status --porcelain`, `git diff` and `git log --oneline` of the run folder as `<run>.after.txt`.
+**For every run,** the runner notes the clock before and after. Then, in the run folder and in this order, it saves into `<run>.after.txt`:
+
+1. `git status --porcelain=v1 --untracked-files=all`: what is staged, changed or new;
+2. `git log --oneline <start>..HEAD`: any commit the bee made;
+3. `git add -A`, then `git diff --cached <start>`: the full content of every change since the start, whether committed, staged, changed or new.
+
+`<start>` is the folder's first commit.
 
 ### 4. Grading
 
@@ -76,9 +88,11 @@ It marks every check in `checks.md` pass or fail with the evidence quoted, and f
 
 ### 5. Usage
 
-- **Tokens:** a Claude run's are the `usage` of the trace's last event, input, output and cache tokens added up; a Codex run's are the token counts its turns report in the trace, added up.
+- **Claude tokens:** from the `usage` of the trace's last event: `input_tokens + cache_creation_input_tokens + cache_read_input_tokens + output_tokens`. Anthropic counts cache writes and reads apart from `input_tokens`, so the four don't overlap; `output_tokens_details` is part of `output_tokens` and isn't added again.
+- **Codex tokens:** from the `usage` of each `turn.completed` event: `input_tokens + output_tokens`, added over the turns. `cached_input_tokens` and `cache_write_input_tokens` are parts of `input_tokens`, and `reasoning_output_tokens` is part of `output_tokens`, as in OpenAI's API; they aren't added again.
+- **Worked example:** a Codex turn reporting `input_tokens` 11,894, `cached_input_tokens` 9,984, `output_tokens` 5 and `reasoning_output_tokens` 0 counts 11,899 tokens, not 21,883. A Claude run reporting `input_tokens` 2, `cache_creation_input_tokens` 43,592, `cache_read_input_tokens` 0 and `output_tokens` 4 counts 43,598.
 - **Minutes:** the runner's clock, from launch to exit.
-- Each version's tokens and minutes are totalled over all its runs; the two versions are compared total against total.
+- **The limit:** each version's tokens and minutes are totalled over all its runs. Both versions run on the same engine, so the totals compare directly: the changed bee's token total and its minute total must each be at most 1.25 times today's.
 - A run that stops early or reports no usage is run once more. If it still fails, its version can't be judged Better, and the record says why.
 
 ### 6. The owner's review
