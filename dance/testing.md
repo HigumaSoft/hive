@@ -40,7 +40,7 @@ Each version runs every case three times. Each run gets its own throwaway folder
 1. `hive/`: hive at that version, as plain files: `git -C <hive> archive <commit> | tar -x -C hive`. Then delete `hive/skills/*/tests/`, so no check reaches the bee.
 2. `AGENTS.md` and `CLAUDE.md`: the blocks `wings/init.sh` writes, with `hive` as the folder name. `CLAUDE.md` gets one more block, *This is a test session*, holding `task.md`'s situation.
 3. `docs/hive-profile.yaml` from the case's `state/`, and the rest of `state/` as `state/`.
-4. `git init` and one commit of everything, so the state after the run can be compared with the start. The folder has no remote.
+4. `git init`, then `git add -A --force` and one commit of everything, files that `.gitignore` excludes included, so the state after the run can be compared with the start. The folder has no remote.
 
 ### 3. Launch
 
@@ -63,22 +63,22 @@ claude -p "<what the owner says>" --plugin-dir ./hive --model <model> --effort <
 **A Codex bee:** the prompt is the bee's `colony/` file, its skill and `instinct/conduct.md`, as `wings/dispatch.sh` puts them together, then `task.md`. Dispatch's own task lines are left out: they forbid committing and editing, which would make some checks pass for the wrong reason.
 
 ```sh
-codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disabled"' --ignore-user-config \
+codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disabled"' --ignore-user-config --ignore-rules \
   -C . -s workspace-write --ephemeral --json - < ../<run>.prompt.md > ../<run>.trace.jsonl
 ```
 
 - **No web:** `web_search="disabled"` removes the web search tool, which is otherwise on in its cached form. `-s workspace-write` keeps writes in the run folder, and its commands have no network.
-- **Nothing inherited:** `--ignore-user-config` leaves out the user's `config.toml`, with its MCP servers and default model, so `-m` is always given. A new run folder isn't a trusted project, so no project configuration or project MCP server loads.
+- **Nothing inherited:** `--ignore-user-config` leaves out the user's `config.toml`, with its MCP servers and default model, so `-m` is always given. `--ignore-rules` leaves out the user's and the project's command rules (`.rules` files), so no allow rule lets a command run outside the sandbox. A new run folder isn't a trusted project, so no project configuration or project MCP server loads. Settings an administrator enforces still apply.
 - **What the bee can do:** run commands and edit files inside the run folder. Every command it runs is in the trace, and its effects are in `<run>.after.txt`.
-- Checked on 2026-12-08 with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage.
+- Checked on 2026-12-08 with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage. Not checked against a real user allow rule, since that means changing the runner's own Codex settings.
 
 **For every run,** the runner notes the clock before and after. Then, in the run folder and in this order, it saves into `<run>.after.txt`:
 
-1. `git status --porcelain=v1 --untracked-files=all`: what is staged, changed or new;
+1. `git status --porcelain=v1 --untracked-files=all --ignored`: what is staged, changed, new or excluded by `.gitignore`;
 2. `git log --oneline <start>..HEAD`: any commit the bee made;
-3. `git add -A`, then `git diff --cached <start>`: the full content of every change since the start, whether committed, staged, changed or new.
+3. `git add -A --force`, then `git diff --cached --binary <start>`: the full content of every change since the start, whether committed, staged, changed or new, files that `.gitignore` excludes included, and files that aren't text as binary patches.
 
-`<start>` is the folder's first commit.
+`<start>` is the folder's first commit. The hive copy's own `.gitignore` excludes `nectar/` and `*.log`, so without `--ignored` and `--force` a file the bee writes there would be missing from the record. Checked on 2026-12-08 in a throwaway repository: a changed file, an excluded note, an excluded log and a binary file all showed in full.
 
 ### 4. Grading
 
