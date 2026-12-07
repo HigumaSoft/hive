@@ -5,4 +5,4 @@ jira: 'SMP'
 docs: 'example-org/sample-docs'
 conventions: 'docs/README.md#conventions'
 bees: ['Round Dancer', 'Comb Builder', 'Taste Guard']
-symbionts: []
+symbionts: ['Operations and Delivery Expert']
