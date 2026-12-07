@@ -62,7 +62,7 @@ The org's own work (hive, org setup) has its own space without releases, managed
 | Reconsider | Won't do → Intake | The owner |
 | Reopen (wrong move) | Done → Backlog | The owner, only to undo a mistake; a defect becomes a new Bug |
 
-**HS Feature:** To do → In progress (the first slice started) → Feature QA (all slices done) → Ready for release (the owner's go; needs a fix version) → Released (the version's production deployment succeeded). Feature QA failed goes back to In progress with new slices or bugs under the epic. The no-release variant ends Feature QA → Done, by the owner.
+**HS Feature:** To do → In progress (the first slice started) → Feature QA (all slices done) → Ready for release (the owner's go; needs a fix version) → Released (the version's production deployment succeeded). Feature QA failed goes back to In progress with new slices or bugs under the epic. The no-release variant ends Feature QA → Done, by the owner. The other moves are the feature's Doer's, each on the report behind it (H-0117).
 
 **What Jira refuses:** Make ready without Doer, Reviewers, QA, Acceptance criteria, Lands in and Owner review (min), and for a Release also a fix version; Start without a Doer; To code review and QA passed without Evidence; Merged by anyone but the trigger; Accept (no repository) unless Lands in is "Outside a repository"; Won't do without a Resolution.
 
