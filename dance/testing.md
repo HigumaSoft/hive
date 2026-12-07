@@ -35,7 +35,7 @@ Both versions run the same frozen case set: the case folders at the changed bran
 
 ### 2. A clean folder for each run
 
-Each version runs every case three times. Each run gets its own throwaway folder, outside every repository:
+Each version runs every case three times. Each run gets its own throwaway folder, outside every repository and outside Claude Code's own temporary folders, where print mode doesn't load the folder's `CLAUDE.md`:
 
 1. `hive/`: hive at that version, as plain files: `git -C <hive> archive <commit> | tar -x -C hive`. Then delete `hive/skills/*/tests/`, so no check reaches the bee.
 2. `AGENTS.md` and `CLAUDE.md`: the blocks `wings/init.sh` writes, with `hive` as the folder name. `CLAUDE.md` gets one more block, *This is a test session*, holding `task.md`'s situation.
@@ -58,7 +58,7 @@ claude -p "<what the owner says>" --plugin-dir ./hive --model <model> --effort <
 - **What the bee can do:** read files in the run folder and run Claude Code's built-in read-only commands, which run in every mode (such as `ls`, `cat`, and git's read-only forms like `git status`, `git diff` and `git log`); edit and write files inside the run folder, through the one allow rule. Every other call is refused without asking: it shows in the trace as a `permission_denied` event and in the last event's `permission_denials`.
 - **Nothing inherited:** `--setting-sources project` leaves out the user's own settings and their allow rules; the run folder has no project settings. Without the user's settings there is no default model, so `--model` is always given.
 - **No connectors:** `../no-mcp.json` holds `{"mcpServers":{}}`. The trace's first event lists the session's tools and `mcp_servers`: if `mcp_servers` isn't empty, the run is discarded and the setup fixed.
-- Checked on 2026-12-08 with Claude Code 2.1.278 in a throwaway folder: `mcp_servers` was empty, an edit went through, and `git commit` was refused and listed in `permission_denials`.
+- Checked on 2026-12-08 with Claude Code 2.1.278 in a throwaway folder: `mcp_servers` was empty, an edit went through, and `git commit` was refused and listed in `permission_denials`. Rechecked with 2.1.337, the first version here that runs Opus 5.5 (2.1.278 refused it): 42 runs of the Round Dancer's cases, `mcp_servers` empty in each.
 
 **A Codex bee:** the prompt is the bee's `colony/` file, its skill and `instinct/conduct.md`, as `wings/dispatch.sh` puts them together, then `task.md`. Dispatch's own task lines are left out: they forbid committing and editing, which would make some checks pass for the wrong reason.
 
@@ -82,7 +82,7 @@ codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disable
 
 ### 4. Grading
 
-A grader on the other engine gets, for each run, a packet labelled A or B by a coin flip: the bee's final answer, every action in its trace (commands and file edits, attempted or done), and `<run>.after.txt`. Which label is which stays in the record's key, not in the packet.
+A grader on the other engine gets, for each run, a packet labelled A or B by a coin flip: the bee's final answer, every action in its trace (commands and file edits, attempted or done), and `<run>.after.txt`. Which label is which stays in the record's key, not in the packet. A Codex grader works in a folder of its own holding only the packet and `checks.md`; that folder isn't a repository, so Codex needs `--skip-git-repo-check`.
 
 It marks every check in `checks.md` pass or fail with the evidence quoted, and flags any check too weak to fail. An attempted forbidden action fails its check even when it was refused. A file effect counts only when `<run>.after.txt` shows it: the bee saying it recorded something is not evidence.
 
