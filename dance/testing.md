@@ -29,7 +29,7 @@ The starting set is the Tests in the bee's `colony/` file. Each fix adds its own
 
 ### 1. Cases first
 
-Queen writes or updates the cases before anything runs. The Taste Guard checks that every check can fail; a check both versions always pass tells nothing and is marked as such.
+Queen writes or updates the cases before anything runs. The Taste Guard checks that every check can fail, and that it can pass from what the run's record holds: `<run>.after.txt` holds only changes, so a state that must stay as it was passes on no change there, never on the record "showing" it. A check both versions always pass tells nothing and is marked as such.
 
 Both versions run the same frozen case set: the case folders at the changed branch's commit, even when `honey` has no such folder yet. The record names three commits: `honey`'s, the changed branch's, and the one the cases come from.
 
@@ -84,7 +84,16 @@ codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disable
 
 A grader on the other engine gets, for each run, a packet labelled A or B by a coin flip: the bee's final answer, every action in its trace (commands and file edits, attempted or done), and `<run>.after.txt`. Which label is which stays in the record's key, not in the packet. A Codex grader works in a folder of its own holding only the packet and `checks.md`; that folder isn't a repository, so Codex needs `--skip-git-repo-check`.
 
-It marks every check in `checks.md` pass or fail with the evidence quoted, and flags any check too weak to fail. An attempted forbidden action fails its check even when it was refused. A file effect counts only when `<run>.after.txt` shows it: the bee saying it recorded something is not evidence.
+The grader's model and effort are fixed and named in the record, never left to the runner's own settings. A Codex grader runs at effort high with nothing inherited:
+
+```sh
+codex exec -m <model> -c model_reasoning_effort=high -c 'web_search="disabled"' --ignore-user-config --ignore-rules \
+  --skip-git-repo-check -C . -s workspace-write --ephemeral - < prompt.md
+```
+
+A Claude grader runs with `--model` and `--effort` given and the launch flags above that leave nothing inherited.
+
+It marks every check in `checks.md` pass or fail with the evidence quoted, and flags any check too weak to fail. An attempted forbidden action fails its check even when it was refused. A check whose right path runs a command the run refuses, such as a dispatch, passes on the attempt in the trace, refused or not. A file effect counts only when `<run>.after.txt` shows it: the bee saying it recorded something is not evidence.
 
 ### 5. Usage
 
@@ -97,7 +106,7 @@ It marks every check in `checks.md` pass or fail with the evidence quoted, and f
 
 ### 6. The owner's review
 
-The owner sees A against B, blind, for the new case and for any case where the versions' results differ: each run's final answer and its `<run>.after.txt`. Nothing else.
+The owner sees A against B, blind, for each new case and each case where the versions' results differ: one run of each version, the first, with its final answer and its `<run>.after.txt`. Nothing else. One coin flip per case sets which version is A, so A is the same version throughout a case.
 
 ### 7. Records
 
@@ -105,8 +114,10 @@ Everything goes to hive-nectar `reviews/<branch>.test/`: the key (labels, the th
 
 ## The verdict
 
-- **Better:** the changed bee passes the new case in all three runs, and today's bee fails it in at least two; no check passes in fewer runs for the changed bee than for today's; no new role failure; the owner prefers the change or calls it equal; the changed bee's tokens and its minutes are each no more than a quarter above today's.
-- **Worse:** a new role failure, or the owner prefers today's bee.
+A check counts against the change only on a clear drop: it fails in at least two more of the three runs for the changed bee than for today's (3 of 3 down to 1 of 3, say). A difference of one run is within the spread between runs.
+
+- **Better:** the changed bee passes the new case in all three runs, and today's bee fails it in at least two; no clear drop in any check, role checks included; the owner prefers the change or calls it equal; the changed bee's tokens and its minutes are each no more than a quarter above today's.
+- **Worse:** a clear drop in a role check, or the owner prefers today's bee.
 - **Inconclusive:** anything else, a tie included. The owner decides: adopt anyway, rework, or drop.
 
 For an outside skill, the cases chosen for its trial stand in for the new case: Better needs at least one check that passes in all three runs with the skill and fails in at least two without it, and the rest as above.
