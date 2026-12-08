@@ -63,6 +63,7 @@ while [ -e "$notes/$folder/$name.md" ]; do
 done
 out="$notes/$folder/$name.md"
 log="$notes/$folder/$name.log"
+err="$notes/$folder/$name.err"
 prompt="$notes/$folder/$name.prompt"
 out_native="$notes_native/$folder/$name.md"
 
@@ -110,17 +111,21 @@ EOF
 
 say "dispatching $kind to $role on Codex..."
 code=0
-codex --search exec -c model_reasoning_effort=high -C . -s workspace-write --add-dir "$notes_native" - <"$prompt" >"$log" 2>&1 || code=$?
+codex --search exec --json -c model_reasoning_effort=high -C . -s workspace-write --add-dir "$notes_native" - <"$prompt" >"$log" 2>"$err" || code=$?
 
-if grep -qiE 'rate.?limit|usage limit|quota|limit reached' "$log" && [ ! -s "$out" ]; then
-	say "Codex hit a limit, so this work pauses. See $log"
-	exit 4
-fi
-[ "$code" -eq 0 ] || fail "Codex stopped with code $code. See $log"
+# A limit counts only when Codex itself reports it: an error event in its JSON stream, or
+# its own error output. Command output and the files Codex read are data inside other
+# events, and hive's own files talk about limits, so their wording means nothing.
+limit='usage limit|rate.?limit|quota|limit reached'
 if [ ! -s "$out" ]; then
-	say "Codex finished but wrote nothing to $out. See $log"
+	if grep -E '^\{"type":"(error|turn\.failed)"' "$log" | grep -qiE "$limit" || grep -qiE "$limit" "$err"; then
+		say "Codex hit a limit, so this work pauses. See $log and $err"
+		exit 4
+	fi
+	say "Codex stopped (code $code) without writing $out. See $log and $err"
 	exit 2
 fi
+[ "$code" -eq 0 ] || fail "Codex stopped with code $code. See $log and $err"
 
 say "written: $out"
 if [ "$folder" = reviews ]; then
