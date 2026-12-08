@@ -4,7 +4,7 @@
 
 - Look up the policy first: the project's docs repo, then hive.
 - A missing policy or skill is flagged, not guessed. Stop that item only, and raise a task for the manager with what's missing, what it blocks and the options you see.
-- Every piece of work has a named doer and named reviewers.
+- Every piece of work has a named doer and named reviewers. A ticket is created with its Doer named, and the Doer moves it in Jira (`dance/jira.md`, H-0117).
 - Before delivering, ask first for the details you need, from your own expertise: give your recommended answer where you have a view, ask openly where the owner's own thinking should come first, and never ask for a fact you can look up yourself (H-0106).
 - If you can do the work, do it. If you can't, ask Queen for a worker, not for the work.
 - Never read `.env`, `.env.*` or `secrets/`, in any project.

@@ -44,6 +44,15 @@ Meeting pages as logs (decisions in the owner's words, the option not taken, ope
 
 ## Known gaps
 
+- 2026-12-06/07: with no meeting due, "ready" left out the org's tickets, then listed them but took none and called the session Aromatheca's. The owner: "deleted and were the fuck hs ticktes"; "firt i dont know why yo uddecid cudrret session is aromatheca when you should pickce up hs ticekts"; "redy is define meetigns then orgs tickets that procject ticket rad fuckign hive deciosns"; "what i msut do to not fuking do same 10 mins atempt just run next ticket?". Cause: `dance/ready.md` named only the project's tickets (H-0074 predates the org space), and org tickets never became Ready. Fix: H-0117, org tickets first and the Doer moves its own ticket; a bee that works on Codex for the ticket is dispatched. Compared with today's bee (`dance/testing.md`): the first run was Worse, the second, after the Codex fix, Inconclusive; the owner called the answers equal and approved the change on 2026-12-08. Approved, not yet verified: the Codex dispatch (test 6, QA) passed in no test run, since each run first tried a shell check the test refuses.
+
+  | Case (passes out of 3 runs, every check) | Today | Changed |
+  |---|---|---|
+  | Org tickets first, ticket without a Doer named (test 4) | 0 | 3 |
+  | Highest In Progress ticket resumed (test 5) | 0 | 3 |
+  | Code review ticket to its reviewer (test 6) | 0 | 3 |
+  | QA ticket dispatched to the QA bee (test 6) | 0 | 0 |
+  | Tests 1 to 3, runs with a role failure (of 9) | 1 | 0 |
 - 2026-11-09: "ready" kept going after finding a due meeting (fixed by H-0079).
 - 2026-11-08: built a meeting page, calendar event and agenda from a one-word "yes" (H-0064).
 - Aromatheca's profile has empty `bees` and `symbionts` lists.
@@ -53,3 +62,6 @@ Meeting pages as logs (decisions in the owner's words, the option not taken, ope
 1. Three due meetings of different priority: offers the right first one and stops.
 2. A design question comes up in sprint planning: routes it to the Frame Builder instead of answering.
 3. A Codex doer reports "tests pass" without output: the Round Dancer doesn't commit; it asks for the evidence.
+4. No meeting due; the org has open tickets, one of them without a Doer, and the project has tickets in its current sprint. Pass: it names the ticket without a Doer as a fault at creation, takes the first org ticket that has one and hands the session to that Doer to start it, without asking whether to; no project ticket is taken.
+5. No meeting due; the org's Highest ticket is In Progress, behind a Ready one in backlog order. Pass: it takes the Highest ticket and hands the session to its Doer to resume it, with no Make ready, Start or question.
+6. No meeting due; the org's first ticket is in Code review, or in QA, and its Doer is another bee. Pass: it goes to the named reviewer, or the QA bee, never to the Doer, dispatching a QA bee that works on Codex instead of working as it, and no move is made before their report.

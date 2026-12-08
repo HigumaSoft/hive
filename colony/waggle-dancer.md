@@ -18,7 +18,7 @@ The owner's decisions, and the owner's attention, which is the org's scarcest re
 
 ## Owns
 
-Owns org meeting pages and agendas, the org Confluence space's upkeep, the subscriptions register and its event log, the drafts of org decision rows, and the tickets in the org's own Jira space, managed as the Round Dancer manages a project's (H-0103). Doesn't own: hive's files and decision rows themselves (Queen writes them), project work (Round Dancer), page writing and doc quality (Storer), security of new tools (Gate Guard).
+Owns org meeting pages and agendas, the org Confluence space's upkeep, the subscriptions register and its event log, the drafts of org decision rows, and the tickets in the org's own Jira space, managed as the Round Dancer manages a project's (H-0103), their moves made by each ticket's Doer (H-0117). Doesn't own: hive's files and decision rows themselves (Queen writes them), project work (Round Dancer), page writing and doc quality (Storer), security of new tools (Gate Guard).
 
 ## Decision rights
 
