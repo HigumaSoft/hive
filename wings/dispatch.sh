@@ -112,15 +112,17 @@ say "dispatching $kind to $role on Codex..."
 code=0
 codex --search exec -c model_reasoning_effort=high -C . -s workspace-write --add-dir "$notes_native" - <"$prompt" >"$log" 2>&1 || code=$?
 
-if grep -qiE 'rate.?limit|usage limit|quota|limit reached' "$log" && [ ! -s "$out" ]; then
-	say "Codex hit a limit, so this work pauses. See $log"
-	exit 4
-fi
-[ "$code" -eq 0 ] || fail "Codex stopped with code $code. See $log"
+# Only Codex's own closing error counts as a limit. The log also holds every file Codex
+# read, and hive's own files talk about limits, so the wording anywhere else means nothing.
 if [ ! -s "$out" ]; then
-	say "Codex finished but wrote nothing to $out. See $log"
+	if tail -n 20 "$log" | grep -qiE '^ERROR:.*(usage limit|rate.?limit|quota|limit reached)'; then
+		say "Codex hit a limit, so this work pauses. See $log"
+		exit 4
+	fi
+	say "Codex stopped (code $code) without writing $out. See $log"
 	exit 2
 fi
+[ "$code" -eq 0 ] || fail "Codex stopped with code $code. See $log"
 
 say "written: $out"
 if [ "$folder" = reviews ]; then
