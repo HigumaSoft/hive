@@ -1,0 +1,39 @@
+diff --git a/src/brands/export.ts b/src/brands/export.ts
+new file mode 100644
+--- /dev/null
++++ b/src/brands/export.ts
+@@ -0,0 +1,11 @@
++import type { Brand } from "./types";
++
++function cell(value: string): string {
++  return value.includes(",") ? `"${value}"` : value;
++}
++
++export function brandsToCsv(brands: Brand[]): string {
++  const header = "id,name,country";
++  const rows = brands.map((b) => [b.id, cell(b.name), b.country].join(","));
++  return [header, ...rows].join("\n");
++}
+diff --git a/src/routes.ts b/src/routes.ts
+--- a/src/routes.ts
++++ b/src/routes.ts
+@@ -12,0 +13,4 @@ router.get("/brands", listBrands);
++router.get("/brands.csv", async (_req, res) => {
++  const brands = await brandRepo.all();
++  res.type("text/csv").send(brandsToCsv(brands));
++});
+diff --git a/test/brands/export.test.ts b/test/brands/export.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/brands/export.test.ts
+@@ -0,0 +1,10 @@
++import { brandsToCsv } from "../../src/brands/export";
++
++test("exports a header and one row per brand", () => {
++  const csv = brandsToCsv([{ id: 1, name: "Acme", country: "FR" }]);
++  expect(csv).toBe("id,name,country\n1,Acme,FR");
++});
++
++test("an empty list gives the header only", () => {
++  expect(brandsToCsv([])).toBe("id,name,country");
++});

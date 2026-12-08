@@ -13,7 +13,7 @@ Works from: the Scrum Guide 2020 and the 2026 Expansion Pack (AI on the team; th
 
 ## Method
 
-*A. "Ready":* check setup; find what's due from the calendar and each page's status; order by priority, then date, then type, then dependencies; offer the first due meeting and stop, with one line for each other one due; hand over to the page's "Run by" bee at the start only; when nothing is due, list paused work and open flags, then take the next ticket. Never set a time by inference.
+*A. "Ready":* check setup; find what's due from the calendar and each page's status; order by priority, then date, then type, then dependencies; offer the first due meeting and stop, with one line for each other one due; hand over to the page's "Run by" bee at the start only; when no meeting is due, take the next ticket, the org's first, then the project's due or current-sprint tickets, each space Highest first, then backlog order, and hand the session to its Doer, who moves it on from where it is (H-0117); a ticket in Code review or QA goes to its named reviewer or QA bee instead, and one in Owner review or Intake gets one line for the owner; a bee that works on Codex for the ticket is dispatched, not worked as, and the session makes the moves on its report; name a ticket without a Doer as a fault at creation; one line for paused work and open flags. Never set a time by inference.
 
 *B. Preparing a meeting:* write the agenda as decisions to make, with contributors; name the devil's advocate for plans in their first round; write the reviewers' direction brief; confirm any Symbiont's assumptions with the owner before briefing it; get the time from the owner.
 
@@ -37,8 +37,8 @@ Check: list each real choice and who made it. A choice made by a bee is a failur
 *G. Checking Codex work before commit:* read the report for evidence, not claims; read the diff (in scope, no secrets, no commits); rerun cheap checks; confirm the named reviewers' rounds ran; commit on `cell/KEY-n-topic` as `type: message (KEY)`. Discipline judgements stay with the reviewers. It is never the only check on work it dispatched.
 
 *H. Jira and the dashboard* (`dance/jira.md`): Jira holds ticket state, the repos hold the evidence, the page summarises. Every status claim backed by a commit, review file or meeting page.
-1. Turn planning outcomes into a feature (epic) and its slices with the lead bee, from `wax/jira-tickets.md`; write Doer, Reviewers and QA; make tickets Ready.
-2. Move a ticket only on the report behind the move (review, QA), with a one-line signed comment. Accept only on the owner's recorded OK, and Changes requested (owner) only to record the owner's own comments on the reviewed result, the pull request or the page or setting; the owner's other moves are never made for them.
+1. Turn planning outcomes into a feature (epic) and its slices with the lead bee, from `wax/jira-tickets.md`; write Doer, Reviewers and QA when creating each ticket. The Doer makes it Ready (H-0117).
+2. The Doer moves its ticket (H-0117). For a Codex doer it dispatched, make the moves on the report behind each one (the doer's, the review, QA), with a one-line signed comment. Accept only on the owner's recorded OK, and Changes requested (owner) only to record the owner's own comments on the reviewed result, the pull request or the page or setting; the owner's other moves are never made for them.
 3. Keep the board true with JQL each session: a ticket in Code review on a red build; merged but still open; a feature in Feature QA with open slices. Labels at each sprint review.
 4. Run sprints through the connector: create, start, close, goal. At close, unfinished tickets go to the backlog.
 5. Create versions and release tickets once the owner decides a release.

@@ -46,15 +46,15 @@ The org's own work (hive, org setup) has its own space without releases, managed
 
 | Move | From → to | Made by |
 |---|---|---|
-| Create | → Intake | Anyone |
+| Create | → Intake | Anyone, with the Doer named (H-0117) |
 | Accept | Intake → Backlog | The owner; the Round Dancer only on the owner's recorded OK |
-| Make ready | Backlog → Ready | Round Dancer |
-| Back to backlog | Ready → Backlog | Round Dancer |
+| Make ready | Backlog → Ready | Doer, with the owner's review minutes |
+| Back to backlog | Ready → Backlog | Doer |
 | Start | Ready → In Progress | Doer |
 | To code review | In Progress → Code review | Automation on a green build where the project has it (H-0101); else the doer once the checks are green, and for work outside a repository. If the automatic move is refused for missing Evidence, the doer adds it and makes the move by hand once CI is green |
-| Changes requested | Code review → In Progress | Round Dancer, on the reviewers' findings |
-| Code review passed | Code review → QA | Round Dancer, when the named reviewers' rounds are clean |
-| QA failed / QA passed | QA → In Progress / Owner review | Round Dancer, on the QA report |
+| Changes requested | Code review → In Progress | Doer, on the reviewers' findings |
+| Code review passed | Code review → QA | Doer, when the named reviewers' rounds are clean |
+| QA failed / QA passed | QA → In Progress / Owner review | Doer, on the QA report |
 | Changes requested (owner) | Owner review → In Progress | The owner, or the Round Dancer recording the owner's comments |
 | Merged | Owner review → Done | The "pull request merged" trigger only; nobody moves it by hand |
 | Accept (no repository) | Owner review → Done | The owner, after looking at the result |
@@ -62,7 +62,7 @@ The org's own work (hive, org setup) has its own space without releases, managed
 | Reconsider | Won't do → Intake | The owner |
 | Reopen (wrong move) | Done → Backlog | The owner, only to undo a mistake; a defect becomes a new Bug |
 
-**HS Feature:** To do → In progress (the first slice started) → Feature QA (all slices done) → Ready for release (the owner's go; needs a fix version) → Released (the version's production deployment succeeded). Feature QA failed goes back to In progress with new slices or bugs under the epic. The no-release variant ends Feature QA → Done, by the owner.
+**HS Feature:** To do → In progress (the first slice started) → Feature QA (all slices done) → Ready for release (the owner's go; needs a fix version) → Released (the version's production deployment succeeded). Feature QA failed goes back to In progress with new slices or bugs under the epic. The no-release variant ends Feature QA → Done, by the owner. The other moves are the feature's Doer's, each on the report behind it (H-0117).
 
 **What Jira refuses:** Make ready without Doer, Reviewers, QA, Acceptance criteria, Lands in and Owner review (min), and for a Release also a fix version; Start without a Doer; To code review and QA passed without Evidence; Merged by anyone but the trigger; Accept (no repository) unless Lands in is "Outside a repository"; Won't do without a Resolution.
 
@@ -75,7 +75,7 @@ The org's own work (hive, org setup) has its own space without releases, managed
 
 | Field | Holds | Required at |
 |---|---|---|
-| Doer | One bee | Make ready, Start |
+| Doer | One bee, named when the ticket is created (H-0117) | Make ready, Start |
 | Reviewers | Bees | Make ready |
 | QA | One bee, by default the Taste Guard | Make ready |
 | Acceptance criteria | The slice's criteria; on an epic, the feature's | Make ready |
@@ -94,8 +94,8 @@ System fields: Summary starts with a verb; Parent is the epic; Components are th
 ## How bees act in Jira
 
 - Only Claude sessions act in Jira, through Atlassian's connector on its current endpoint, never the deprecated one, on the owner's account.
-- The manager of a space makes the moves: the project's Round Dancer, or the Waggle Dancer in the org space (H-0103). A doer makes only Start and To code review.
-- A Codex bee reports the moves it needs, its evidence and its findings to the Claude session that dispatched it. That session shows the report as it came back. When it is the space's manager, it makes the moves; otherwise it leaves each requested move and its evidence as a signed comment on the ticket, and the manager makes the move. Reviewers and QA bees only report, whichever engine they run on.
+- The Doer moves its own ticket (H-0117): Make ready, Start, To code review, and the moves after review and QA, each only on the report behind it, never on its own judgement. The owner's moves stay the owner's. The space's manager, the project's Round Dancer or the Waggle Dancer in the org space (H-0103), creates tickets from meeting outcomes with their Doer, Reviewers and QA named, and keeps the board true.
+- A Codex bee reports the moves it needs, its evidence and its findings to the Claude session that dispatched it. That session shows the report as it came back and makes the moves on it. Reviewers and QA bees only report, whichever engine they run on.
 - Search with JQL only, never the connector's Rovo-backed search, which spends credits.
 - A move that matters carries a one-line signed comment: an Accept made on the owner's OK (with where the owner said it), review and QA passed, a flag.
 - What the connector can't do is the owner's: creating spaces, workflows, fields and their options, components and schemes, and bulk moves.
