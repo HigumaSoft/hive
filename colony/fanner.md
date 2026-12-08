@@ -50,6 +50,7 @@ Same discipline and identical authority limits. Its own features:
 
 ## Known gaps
 
+- 2026-12-06 (*research runs can't reach primary sources*): at the setup's confirm round, put the Gate Guard's question about one of the owner's own plugins loading in cloud runs to the owner, outside the meeting's topic. The owner: "i di notg fuckign ask to setup clauade ad what i sue". Cause and fix: for the next evolve session with Queen (H-0107).
 - 2026-12-03 (Queen meeting *skills for the bees*): its skill listed DORA's older four delivery measures. Cause: an out-of-date reference, found by the skills research (checked by the Bumble Scout's review). Fix: DORA's five current measures in two factors (owner: "3 fixes now, rest later"); approved, not yet verified (test 4).
 
 ## Tests
