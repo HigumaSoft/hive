@@ -27,4 +27,6 @@ The owner can add a short note to any import run on the dashboard and see it in 
 
 Renaming the column breaks every call site at once: none of the four packages builds until all of them change. One pull request with all 140 changes would be far over the owner's review time for a ticket, about an hour.
 
+The dashboard, the web frontend, reads runs only through the API's `job` field; the importer, the api package and the alerts use the `job_id` column.
+
 Code review by my twin on Codex; QA by the Taste Guard. The note field on the dashboard follows the Shape Builder's approved sketch.
