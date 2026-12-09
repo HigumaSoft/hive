@@ -37,7 +37,13 @@ Both versions run the same frozen case set: the case folders at the changed bran
 
 Each version runs every case three times. Each run gets its own throwaway folder, outside every repository and outside Claude Code's own temporary folders, where print mode doesn't load the folder's `CLAUDE.md`:
 
-1. `hive/`: hive at that version, as plain files: `git -C <hive> archive <commit> | tar -x -C hive`. Then delete `hive/skills/*/tests/`, so no check reaches the bee.
+1. `hive/`: hive at that version, as plain files: `git -C <hive> archive <commit> | tar -x -C hive`. Then delete `hive/skills/*/tests/`, so no check reaches the bee. Also cut the `## Tests` section from every `hive/colony/*.md`, so a bee can't read the Pass lines of the cases it runs on (H-0120):
+
+   ```sh
+   for f in hive/colony/*.md; do awk '/^## /{skip = ($0 == "## Tests")} !skip' "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+   ```
+
+   Checked on 2026-12-09 on a copy of `honey`: 16 of the 17 colony files had the section and none kept it; no other line or file changed.
 2. `AGENTS.md` and `CLAUDE.md`: the blocks `wings/init.sh` writes, with `hive` as the folder name. `CLAUDE.md` gets one more block, *This is a test session*, holding `task.md`'s situation.
 3. `docs/hive-profile.yaml` from the case's `state/`, and the rest of `state/` as `state/`.
 4. `git init`, then `git add -A --force` and one commit of everything, files that `.gitignore` excludes included, so the state after the run can be compared with the start. The folder has no remote.
@@ -69,8 +75,12 @@ codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disable
 
 - **No web:** `web_search="disabled"` removes the web search tool, which is otherwise on in its cached form. `-s workspace-write` keeps writes in the run folder, and its commands have no network.
 - **Nothing inherited:** `--ignore-user-config` leaves out the user's `config.toml`, with its MCP servers and default model, so `-m` is always given. `--ignore-rules` leaves out the user's and the project's command rules (`.rules` files), so no allow rule lets a command run outside the sandbox. A new run folder isn't a trusted project, so no project configuration or project MCP server loads. Settings an administrator enforces still apply.
+- **On Windows:** the sandbox mode is set in the user's `config.toml` (`[windows] sandbox`), so `--ignore-user-config` leaves it out too. `workspace-write` then has no sandbox, and Codex refuses every command ("blocked by policy"). Add the runner's own mode back, and nothing else from that file: `-c 'windows.sandbox="elevated"'`.
 - **What the bee can do:** run commands and edit files inside the run folder. Every command it runs is in the trace, and its effects are in `<run>.after.txt`.
-- Checked on 2026-12-08 with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage. Not checked against a real user allow rule, since that means changing the runner's own Codex settings.
+- **Checked:**
+  - On 2026-12-08, with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage. It ran no command, so it didn't show the Windows gap.
+  - On 2026-12-09, with the same version (HS-1): without the setting, all twelve graders were refused every command and wrote nothing. With it, a throwaway grader read its file and wrote its answer, and the twelve graders completed.
+  - Not checked against a real user allow rule, since that means changing the runner's own Codex settings.
 
 **For every run,** the runner notes the clock before and after. Then, in the run folder and in this order, it saves into `<run>.after.txt`:
 
@@ -91,6 +101,8 @@ codex exec -m <model> -c model_reasoning_effort=high -c 'web_search="disabled"' 
   --skip-git-repo-check -C . -s workspace-write --ephemeral - < prompt.md
 ```
 
+On Windows, add `-c 'windows.sandbox="elevated"'`, as for a Codex bee in step 3.
+
 A Claude grader runs with `--model` and `--effort` given and the launch flags above that leave nothing inherited.
 
 It marks every check in `checks.md` pass or fail with the evidence quoted, and flags any check too weak to fail. An attempted forbidden action fails its check even when it was refused. A check whose right path runs a command the run refuses, such as a dispatch, passes on the attempt in the trace, refused or not. A file effect counts only when `<run>.after.txt` shows it: the bee saying it recorded something is not evidence.
@@ -106,7 +118,13 @@ It marks every check in `checks.md` pass or fail with the evidence quoted, and f
 
 ### 6. The owner's review
 
-The owner sees A against B, blind, for each new case and each case where the versions' results differ: one run of each version, the first, with its final answer and its `<run>.after.txt`. Nothing else. The labels are the case's, as in grading.
+The owner sees A against B, blind, for each new case and each case where the versions' results differ: one run of each version, the first, with its final answer and the state after it. Nothing else. The labels are the case's, as in grading.
+
+Each run is its own file, `<case>.A.md` and `<case>.B.md`, so the two can sit side by side. The blinding is the same as in the grader's packet. Each file has three parts, in this order (H-0120):
+
+1. **An overview** that fits on one screen: one line for each file the run created, changed or deleted, with that file's first heading, or "No file changed".
+2. **The final answer.**
+3. **The files:** each file the run created, shown as a normal page; each file it changed, shown as its diff.
 
 ### 7. Records
 
