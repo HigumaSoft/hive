@@ -70,16 +70,20 @@ claude -p "<what the owner says>" --plugin-dir ./hive --model <model> --effort <
 
 ```sh
 codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disabled"' --ignore-user-config --ignore-rules \
+  -c sandbox_workspace_write.exclude_slash_tmp=true -c sandbox_workspace_write.exclude_tmpdir_env_var=true \
   -C . -s workspace-write --ephemeral --json - < ../<run>.prompt.md > ../<run>.trace.jsonl
 ```
 
-- **No web:** `web_search="disabled"` removes the web search tool, which is otherwise on in its cached form. `-s workspace-write` keeps writes in the run folder, and its commands have no network.
+- **No web:** `web_search="disabled"` removes the web search tool, which is otherwise on in its cached form. Commands run under `-s workspace-write` have no network.
+- **Writes stay in the run folder:** `workspace-write` also lets commands write to `/tmp` and to the folder `$TMPDIR` names, outside the run and its record. The two `exclude_` settings take those away, leaving the run folder only.
+- **Reads aren't confined:** the sandbox limits writes and the network, not reads. A command can read any file the runner's account can, outside the run folder too, so the sandbox is no confidentiality boundary. Nothing a run or grader must not see, such as the key and the labels, goes in or under its folder. The trace review looks for reads outside it.
 - **Nothing inherited:** `--ignore-user-config` leaves out the user's `config.toml`, with its MCP servers and default model, so `-m` is always given. `--ignore-rules` leaves out the user's and the project's command rules (`.rules` files), so no allow rule lets a command run outside the sandbox. A new run folder isn't a trusted project, so no project configuration or project MCP server loads. Settings an administrator enforces still apply.
-- **On Windows:** the sandbox mode is set in the user's `config.toml` (`[windows] sandbox`), so `--ignore-user-config` leaves it out too. `workspace-write` then has no sandbox, and Codex refuses every command ("blocked by policy"). Add the runner's own mode back, and nothing else from that file: `-c 'windows.sandbox="elevated"'`.
+- **On Windows:** the sandbox mode is set in the user's `config.toml` (`[windows] sandbox`), so `--ignore-user-config` leaves it out too. `workspace-write` then has no sandbox, and Codex refuses every command ("blocked by policy"). Add the mode back, and nothing else from that file: `-c 'windows.sandbox="elevated"'`, this runner's mode. OpenAI's Windows sandbox guide says `unelevated` isolates the network less, so it isn't a substitute.
 - **What the bee can do:** run commands and edit files inside the run folder. Every command it runs is in the trace, and its effects are in `<run>.after.txt`.
 - **Checked:**
   - On 2026-12-08, with codex-cli 0.160.0 in a throwaway folder: the run completed and reported its usage. It ran no command, so it didn't show the Windows gap.
-  - On 2026-12-09, with the same version (HS-1): without the setting, all twelve graders were refused every command and wrote nothing. With it, a throwaway grader read its file and wrote its answer, and the twelve graders completed.
+  - On 2026-12-09, with the same version (HS-1): without the Windows setting, all twelve graders were refused every command and wrote nothing. With it, a throwaway grader read its file and wrote its answer, and the twelve graders completed.
+  - On 2026-12-09, with the same version (HS-7), as a grader with dummy files. With every setting above, the policy was `workspace-write [workdir]`. Reading a file and writing one in the folder worked. Writing one folder up and into `%TEMP%` were both refused ("Access to the path … is denied"). Without the two `exclude_` settings, the policy was `workspace-write [workdir, /tmp, $TMPDIR]`, and the write into `%TEMP%` went through.
   - Not checked against a real user allow rule, since that means changing the runner's own Codex settings.
 
 **For every run,** the runner notes the clock before and after. Then, in the run folder and in this order, it saves into `<run>.after.txt`:
@@ -98,10 +102,11 @@ The grader's model and effort are fixed and named in the record, never left to t
 
 ```sh
 codex exec -m <model> -c model_reasoning_effort=high -c 'web_search="disabled"' --ignore-user-config --ignore-rules \
+  -c sandbox_workspace_write.exclude_slash_tmp=true -c sandbox_workspace_write.exclude_tmpdir_env_var=true \
   --skip-git-repo-check -C . -s workspace-write --ephemeral - < prompt.md
 ```
 
-On Windows, add `-c 'windows.sandbox="elevated"'`, as for a Codex bee in step 3.
+On Windows, add `-c 'windows.sandbox="elevated"'`. Writes, reads and the Windows mode are as for a Codex bee in step 3.
 
 A Claude grader runs with `--model` and `--effort` given and the launch flags above that leave nothing inherited.
 
@@ -122,9 +127,12 @@ The owner sees A against B, blind, for each new case and each case where the ver
 
 Each run is its own file, `<case>.A.md` and `<case>.B.md`, so the two can sit side by side. The blinding is the same as in the grader's packet. Each file has three parts, in this order (H-0120):
 
-1. **An overview** that fits on one screen: one line for each file the run created, changed or deleted, with that file's first heading, or "No file changed".
+1. **An overview** that fits on one screen: one line for each file the run created, changed or deleted, with that file's first heading (for a deleted file, the heading it had before the run), or "No file changed".
 2. **The final answer.**
-3. **The files:** each file the run created, shown as a normal page; each file it changed, shown as its diff.
+3. **The files:**
+   - each file the run created, shown as a normal page;
+   - each file it changed, shown as its diff;
+   - each file it deleted, shown as its deletion diff, so its content is still there.
 
 ### 7. Records
 
