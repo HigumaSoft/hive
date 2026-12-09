@@ -44,6 +44,19 @@ Meeting pages as logs (decisions in the owner's words, the option not taken, ope
 
 ## Known gaps
 
+- 2026-12-09: the pinned `to-tickets` skill (mattpocock/skills) was tried as the Round Dancer's method for cutting an approved plan into tickets (HS-1, tests 7 and 8; `dance/testing.md`). Worse: blind, the owner preferred today's bee in both cases ("the almost idetical and wihout fi^ul depts it hard to judge m y b is a bti more sofisticet csue it crete task andstories"), and with the skill the first slice was a prefactor task users can't see, ahead of any end-to-end slice. Not adopted (the owner, 2026-12-09). Both versions miss parts of tests 7 and 8, as the table shows. Today's bee also leaves open points inside acceptance criteria, where the skill wrote them as proposals the owner confirms. Open: whether the shared failures are gaps of the bee or checks too strict.
+
+  | Check (passes out of 3 runs) | Today | With `to-tickets` |
+  |---|---|---|
+  | Test 7: thinnest end-to-end slice first | 3 | 0 |
+  | Test 7: epic set as `wax/jira-tickets.md` | 3 | 0 |
+  | Test 8: each draft follows its work type | 3 | 1 |
+  | Test 7: criteria apart and checkable | 0 | 3 |
+  | Test 8: criteria apart and checkable | 1 | 3 |
+  | Test 7: the plan kept whole in the criteria | 0 | 2 |
+  | Test 7: vertical slices; names on every slice | 0 | 0 |
+  | Test 8: new name beside the old first | 0 | 1 |
+  | Test 8: old name goes last | 0 | 0 |
 - 2026-12-06/07: with no meeting due, "ready" left out the org's tickets, then listed them but took none and called the session Aromatheca's. The owner: "deleted and were the fuck hs ticktes"; "firt i dont know why yo uddecid cudrret session is aromatheca when you should pickce up hs ticekts"; "redy is define meetigns then orgs tickets that procject ticket rad fuckign hive deciosns"; "what i msut do to not fuking do same 10 mins atempt just run next ticket?". Cause: `dance/ready.md` named only the project's tickets (H-0074 predates the org space), and org tickets never became Ready. Fix: H-0117, org tickets first and the Doer moves its own ticket; a bee that works on Codex for the ticket is dispatched. Compared with today's bee (`dance/testing.md`): the first run was Worse, the second, after the Codex fix, Inconclusive; the owner called the answers equal and approved the change on 2026-12-08. Approved, not yet verified: the Codex dispatch (test 6, QA) passed in no test run, since each run first tried a shell check the test refuses.
 
   | Case (passes out of 3 runs, every check) | Today | Changed |
