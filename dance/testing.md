@@ -136,7 +136,7 @@ Each run is its own file, `<case>.A.md` and `<case>.B.md`, so the two can sit si
 
 ### 7. Records
 
-Everything goes to hive-nectar `reviews/<branch>.test/`: the key (labels, the three commits, model and effort), traces, `after` files, grades, the usage table and the verdict. A summary table goes in the pull request and the bee's Known gap.
+Everything goes to hive-nectar `reviews/<branch>.test/`: the key (labels, the three commits, model and effort), traces, `after` files, grades, the usage table and the verdict. A summary table goes in the pull request and the record only. The bee's Known gap gets the verdict, the owner's words, the cause and the fix, and a link to the record, never per-check or per-case results: a bee reads its own Known gaps in every run (H-0121).
 
 ## The verdict
 
