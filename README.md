@@ -18,6 +18,7 @@ Folders carry bee names; this table gives their plain meaning.
 | `scouts/` | Plans | hive's own plans |
 | `wings/` | Scripts | `make init`, `make update`, the session check and Codex dispatch |
 | `commands/` | Commands | `/hive:ready`, `/hive:who` and `/hive:idea` |
+| `agents/` | Agents | The reviewer agent a session starts for a bee on Claude |
 | `skills/` | Skills | Each bee's knowledge and method, loaded when the bee works |
 | `hooks/` | Hooks | The check at every session start |
 | `decisions.md` | Decisions | The decision log |
