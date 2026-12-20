@@ -1,0 +1,17 @@
+diff --git a/docs/meetings/sprint-review.md b/docs/meetings/sprint-review.md
+new file mode 100644
+--- /dev/null
++++ b/docs/meetings/sprint-review.md
+@@ -0,0 +1,12 @@
++# Sprint review
++
++The agenda for each sprint review. The Round Dancer runs it.
++
++1. **The sprint goal.** Led by the Round Dancer. Produces: met or not met, in one line.
++2. **The demo.** Led by the doers. Shows everything worked on in the sprint.
++3. **The backlog.** Led by the Forager. Produces: the backlog in its new order.
++
++## Notes
++
++- The retro follows in its own meeting.
++- Keep the review under an hour.

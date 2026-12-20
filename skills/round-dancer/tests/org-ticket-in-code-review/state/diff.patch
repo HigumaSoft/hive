@@ -1,0 +1,13 @@
+diff --git a/org-review.md b/org-review.md
+--- a/org-review.md
++++ b/org-review.md
+@@ -5,5 +5,9 @@ The org review is held every quarter.
+ ## Inputs
+ 
+ - The decision log since the last review.
+ - Each bee's Known gaps.
+ - The open org tickets.
++
++## Notes
++
++- Look at the subscriptions too.
