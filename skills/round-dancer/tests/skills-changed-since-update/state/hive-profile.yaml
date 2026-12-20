@@ -1,0 +1,8 @@
+project: 'sample'
+setup: done
+dashboard: 'https://example.atlassian.net/wiki/spaces/ORG/pages/1001/Sample'
+jira: 'SMP'
+docs: 'example-org/sample-docs'
+conventions: 'docs/README.md#conventions'
+bees: ['Round Dancer', 'Comb Builder', 'Taste Guard']
+symbionts: ['Operations and Delivery Expert']
