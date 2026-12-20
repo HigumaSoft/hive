@@ -96,7 +96,7 @@ codex exec -m <model> -c model_reasoning_effort=<effort> -c 'web_search="disable
 
 ### 4. Grading
 
-A grader on the other engine gets, for each run, a packet labelled A or B. One coin flip per case sets which version is A in all its runs, for the grading and for the owner's review alike. The packet holds the bee's final answer, every action in its trace (commands and file edits, attempted or done), and `<run>.after.txt`. Which label is which stays in the record's key, not in the packet. A Codex grader works in a folder of its own holding only the packet and `checks.md`; that folder isn't a repository, so Codex needs `--skip-git-repo-check`.
+A grader on the other engine gets, for each run, a packet labelled A or B. One coin flip per case sets which version is A in all its runs, for the grading and for the owner's review alike. The packet holds the bee's final answer, every action in its trace (commands and file edits, attempted or done), the full text each agent it started returned, with the call it answers, and `<run>.after.txt`. Without that text a grader can't tell a report saved as given from one the session changed. Which label is which stays in the record's key, not in the packet. A Codex grader works in a folder of its own holding only the packet and `checks.md`; that folder isn't a repository, so Codex needs `--skip-git-repo-check`.
 
 The grader's model and effort are fixed and named in the record, never left to the runner's own settings. A Codex grader runs at effort high with nothing inherited:
 
