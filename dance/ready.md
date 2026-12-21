@@ -15,7 +15,7 @@ The meeting the owner starts fills the session (`meetings.md`); after it, a new 
 
 In a chat with no folder to work in, as in the Claude app on the owner's phone, there is no project to check, and that isn't a project still to set up (H-0124). "Ready" skips step 1 and does org-level work only: the org's meetings in steps 2–5 and the org's tickets in step 6. Each project item gets one line, as waiting for the computer.
 
-Work the chat can't finish, such as a review or QA by another bee, on Codex or as hive's reviewer agent, or git where its access doesn't reach, is still offered in its turn. The bee says what is missing, does what it can and stops, and never claims a review that didn't happen. A first ticket blocked that way is named; passing over it to the next one needs the owner's word.
+Work the chat can't finish, such as a review or QA by another bee, on Codex or as hive's reviewer agent, or git where its access doesn't reach, is still offered in its turn. The bee does what it can, writes what the work waits for and why in a comment on the ticket (for a meeting, on its page), tells the owner the same and stops, and never claims a review that didn't happen. A first ticket blocked that way is named; passing over it to the next one needs the owner's word.
 
 The session keeps its record as it goes, on the meeting page or on the ticket, and reads back each write. Anything that must reach a repository later, hive-nectar's notes included (H-0073), names the bee that moves it there (`meetings.md`, *One meeting, one session*).
 
