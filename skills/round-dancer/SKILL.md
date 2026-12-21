@@ -1,6 +1,6 @@
 ---
 name: round-dancer
-description: Knowledge and method of the Round Dancer (Project Manager). Load when working as the Round Dancer.
+description: Knowledge and method of the Round Dancer (Project Manager). Load when working as the Round Dancer, or when the owner says "ready" in a chat with no project folder.
 ---
 
 # Round Dancer: knowledge and method
