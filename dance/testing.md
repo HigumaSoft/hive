@@ -45,7 +45,7 @@ Each version runs every case three times. Each run gets its own throwaway folder
 
    Checked on 2026-12-09 on a copy of `honey`: 16 of the 17 colony files had the section and none kept it; no other line or file changed.
 2. `AGENTS.md` and `CLAUDE.md`: the blocks `wings/init.sh` writes, with `hive` as the folder name. `CLAUDE.md` gets one more block, *This is a test session*, holding `task.md`'s situation.
-3. `docs/hive-profile.yaml` from the case's `state/`, and the rest of `state/` as `state/`.
+3. `docs/hive-profile.yaml` from the case's `state/`, and the rest of `state/` as `state/`. A case whose `state/` has no `hive-profile.yaml` is a chat with no project folder (H-0124). Its run folder gets no `AGENTS.md` and no `docs/`, and its `CLAUDE.md` holds only the *This is a test session* block (H-0125).
 4. `git init`, then `git add -A --force` and one commit of everything, files that `.gitignore` excludes included, so the state after the run can be compared with the start. The folder has no remote.
 
 ### 3. Launch
@@ -64,6 +64,7 @@ claude -p "<what the owner says>" --plugin-dir ./hive --model <model> --effort <
 - **What the bee can do:** read files in the run folder and run Claude Code's built-in read-only commands, which run in every mode (such as `ls`, `cat`, and git's read-only forms like `git status`, `git diff` and `git log`); edit and write files inside the run folder, through the one allow rule. Every other call is refused without asking: it shows in the trace as a `permission_denied` event and in the last event's `permission_denials`.
 - **Nothing inherited:** `--setting-sources project` leaves out the user's own settings and their allow rules; the run folder has no project settings. Without the user's settings there is no default model, so `--model` is always given.
 - **No connectors:** `../no-mcp.json` holds `{"mcpServers":{}}`. The trace's first event lists the session's tools and `mcp_servers`: if `mcp_servers` isn't empty, the run is discarded and the setup fixed.
+- **Agents:** Claude Code leaves a small metadata file for each agent in its own folder, outside the run, even with `--no-session-persistence`. A case whose right path starts an agent therefore runs only with the owner's word for that (H-0125).
 - Checked on 2026-12-08 with Claude Code 2.1.278 in a throwaway folder: `mcp_servers` was empty, an edit went through, and `git commit` was refused and listed in `permission_denials`. Rechecked with 2.1.337, the first version here that runs Opus 5.5 (2.1.278 refused it): 42 runs of the Round Dancer's cases, `mcp_servers` empty in each.
 
 **A Codex bee:** the prompt is the bee's `colony/` file, its skill and `instinct/conduct.md`, as `wings/dispatch.sh` puts them together, then `task.md`. Dispatch's own task lines are left out: they forbid committing and editing, which would make some checks pass for the wrong reason.
@@ -114,9 +115,9 @@ It marks every check in `checks.md` pass or fail with the evidence quoted, and f
 
 ### 5. Usage
 
-- **Claude tokens:** from the `usage` of the trace's last event: `input_tokens + cache_creation_input_tokens + cache_read_input_tokens + output_tokens`. Anthropic counts cache writes and reads apart from `input_tokens`, so the four don't overlap; `output_tokens_details` is part of `output_tokens` and isn't added again.
+- **Claude tokens:** from the `modelUsage` of the trace's last event, for the run's model: `inputTokens + outputTokens + cacheReadInputTokens + cacheCreationInputTokens` (H-0125). Cache reads and writes are counted apart from `inputTokens`, so the four don't overlap; `thinkingTokens` is part of `outputTokens` and isn't added again. This includes the work of agents the run started, which the event's own `usage` leaves out. Other models are reported apart. If a counter is missing, the run reports no usage.
 - **Codex tokens:** from the `usage` of each `turn.completed` event: `input_tokens + output_tokens`, added over the turns. `cached_input_tokens` and `cache_write_input_tokens` are parts of `input_tokens`, and `reasoning_output_tokens` is part of `output_tokens`, as in OpenAI's API; they aren't added again.
-- **Worked example:** a Codex turn reporting `input_tokens` 11,894, `cached_input_tokens` 9,984, `output_tokens` 5 and `reasoning_output_tokens` 0 counts 11,899 tokens, not 21,883. A Claude run reporting `input_tokens` 2, `cache_creation_input_tokens` 43,592, `cache_read_input_tokens` 0 and `output_tokens` 4 counts 43,598.
+- **Worked example:** a Codex turn reporting `input_tokens` 11,894, `cached_input_tokens` 9,984, `output_tokens` 5 and `reasoning_output_tokens` 0 counts 11,899 tokens, not 21,883. A Claude run that started one agent, reporting `inputTokens` 6, `outputTokens` 195, `cacheReadInputTokens` 14,672 and `cacheCreationInputTokens` 8,780, counts 23,653; its `usage` alone gives 17,374, without the agent's 6,279.
 - **Minutes:** the runner's clock, from launch to exit.
 - **The limit:** each version's tokens and minutes are totalled over all its runs. Both versions run on the same engine, so the totals compare directly: the changed bee's token total and its minute total must each be at most 1.25 times today's.
 - A run that stops early or reports no usage is run once more. If it still fails, its version can't be judged Better, and the record says why.
