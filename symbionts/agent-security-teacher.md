@@ -86,4 +86,4 @@ None yet.
 
 ## Record
 
-Created 2026-12-28 by Queen for the training *modern security challenges of working with agents*, from assumptions the owner confirmed the same day. Considered and not taken: the Gate Guard teaching, because nobody separate would then check the lesson; no teacher, only the article.
+Created 2026-12-28 by Queen for the training *modern security challenges of working with agents*, from assumptions the owner confirmed the same day. Reviewed by the Gate Guard and the Nurse; approved by the owner on 2026-12-28. Not used yet. Considered and not taken: the Gate Guard teaching, because nobody separate would then check the lesson; no teacher, only the article.
